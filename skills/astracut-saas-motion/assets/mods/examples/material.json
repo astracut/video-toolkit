@@ -1,0 +1,641 @@
+{
+ "project": "material.starcut.json",
+ "assets": "material_assets",
+ "canvas": [
+  1920,
+  1080,
+  60
+ ],
+ "camera_legacy": "keep",
+ "shots": [
+  {
+   "id": "dither",
+   "dur": "50f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "card",
+     "kind": "ui",
+     "ui": {
+      "type": "card",
+      "w": 900,
+      "h": 480,
+      "radius": 36,
+      "fill": "#D8D6D0"
+     },
+     "pos": [
+      0,
+      0
+     ],
+     "vfx": [
+      {
+       "mod": "studio.astracut.material/dither",
+       "params": {
+        "center_x": 0.5,
+        "center_y": 0.5,
+        "width_of": 900,
+        "height_of": 480,
+        "dot": 3,
+        "front_px": 160,
+        "angle": 0
+       },
+       "keys": {
+        "amount": [
+         [
+          "6f",
+          0
+         ],
+         [
+          "44f",
+          1,
+          "inout"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "start": "0f",
+   "message": "What dither looks like"
+  },
+  {
+   "id": "dither-picture",
+   "dur": "40f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 110,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      -330
+     ]
+    },
+    {
+     "id": "card",
+     "kind": "ui",
+     "ui": {
+      "type": "card",
+      "w": 900,
+      "h": 480,
+      "radius": 36,
+      "fill": "#5A5A5E"
+     },
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.material/dither",
+     "params": {
+      "look": "one-bit",
+      "dot": 3,
+      "ink": "#FFFFFF",
+      "paper": "#000000",
+      "paper_level": 1,
+      "front_px": 200
+     },
+     "keys": {
+      "amount": [
+       [
+        "4f",
+        0
+       ],
+       [
+        "34f",
+        1,
+        "inout"
+       ]
+      ]
+     }
+    }
+   ],
+   "start": "50f",
+   "message": "What dither-picture looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "halftone",
+   "dur": "40f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 110,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      -330
+     ]
+    },
+    {
+     "id": "card",
+     "kind": "ui",
+     "ui": {
+      "type": "card",
+      "w": 900,
+      "h": 480,
+      "radius": 36,
+      "fill": "#5A5A5E"
+     },
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.material/halftone",
+     "params": {
+      "cell": 11,
+      "screen_angle": 30,
+      "ink": "#F2F1EC",
+      "paper": "#0D0D0E",
+      "front_px": 260
+     },
+     "keys": {
+      "amount": [
+       [
+        "4f",
+        0
+       ],
+       [
+        "34f",
+        1,
+        "inout"
+       ]
+      ]
+     }
+    }
+   ],
+   "start": "90f",
+   "message": "What halftone looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "pixels",
+   "dur": "30f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 150,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.material/pixels",
+     "start": "24f",
+     "dur": "6f",
+     "params": {
+      "block": 36,
+      "steps": 3
+     },
+     "keys": {
+      "amount": [
+       [
+        "24f",
+        0.2
+       ],
+       [
+        "29f",
+        1,
+        "linear"
+       ]
+      ]
+     }
+    }
+   ],
+   "start": "130f",
+   "message": "What pixels looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "ripple",
+   "dur": "60f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 110,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      -330
+     ]
+    },
+    {
+     "id": "card",
+     "kind": "ui",
+     "ui": {
+      "type": "card",
+      "w": 900,
+      "h": 480,
+      "radius": 36,
+      "fill": "#1A1B1F"
+     },
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.material/ripple",
+     "params": {
+      "center_x": 0.5,
+      "center_y": 0.5,
+      "push": 54,
+      "reach": 1300,
+      "wide": 640,
+      "light": 0.35,
+      "crests": 1
+     },
+     "keys": {
+      "travel": [
+       [
+        "6f",
+        0
+       ],
+       [
+        "56f",
+        1,
+        [
+         0.25,
+         0.5,
+         0.6,
+         1
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "start": "160f",
+   "message": "What ripple looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "glass",
+   "dur": "50f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 170,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.material/glass",
+     "params": {
+      "width": 420,
+      "height": 260,
+      "corner": 130,
+      "push": 26,
+      "bevel": 72,
+      "center_y": 0.5,
+      "zoom": 1.12
+     },
+     "keys": {
+      "center_x": [
+       [
+        0,
+        0.24
+       ],
+       [
+        "46f",
+        0.74,
+        "inout"
+       ]
+      ],
+      "amount": [
+       [
+        0,
+        0
+       ],
+       [
+        "12f",
+        1,
+        "enter"
+       ]
+      ]
+     }
+    }
+   ],
+   "start": "220f",
+   "message": "What glass looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "warp",
+   "dur": "40f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 170,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      0
+     ],
+     "vfx": [
+      {
+       "mod": "studio.astracut.material/warp",
+       "params": {
+        "push": 70,
+        "size": 260,
+        "stretch": 1.6
+       },
+       "keys": {
+        "amount": [
+         [
+          0,
+          1
+         ],
+         [
+          "26f",
+          0,
+          "enter"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "start": "270f",
+   "message": "What warp looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "screen",
+   "dur": "50f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 110,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      -330
+     ]
+    },
+    {
+     "id": "card",
+     "kind": "ui",
+     "ui": {
+      "type": "card",
+      "w": 900,
+      "h": 480,
+      "radius": 36,
+      "fill": "#1A1B1F"
+     },
+     "pos": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "number",
+     "kind": "text",
+     "text": "128k",
+     "size": 170,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.material/screen",
+     "params": {
+      "black": "#0D1013",
+      "white": "#C2C0C3",
+      "band": 160,
+      "blur": 4.3,
+      "sharp": 1.0,
+      "mesh": 0.7
+     },
+     "keys": {
+      "band_y": [
+       [
+        0,
+        0.3
+       ],
+       [
+        "48f",
+        0.55,
+        "inout"
+       ]
+      ]
+     }
+    }
+   ],
+   "start": "310f",
+   "message": "What screen looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "slit",
+   "dur": "50f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 170,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      0
+     ],
+     "vfx": [
+      {
+       "mod": "studio.astracut.material/slit",
+       "params": {
+        "angle": 90,
+        "center_y": 0.7,
+        "height_of": 620,
+        "lane": 46,
+        "uneven": 0.12,
+        "fade": 0.9
+       },
+       "keys": {
+        "line_at": [
+         [
+          "2f",
+          0.08
+         ],
+         [
+          "34f",
+          0.48,
+          "inout"
+         ],
+         [
+          "35f",
+          1,
+          "hold"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "start": "360f",
+   "message": "What slit looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  }
+ ]
+}

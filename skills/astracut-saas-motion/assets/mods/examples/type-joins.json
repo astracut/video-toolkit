@@ -1,0 +1,43 @@
+{
+ "about": "Plan snippets for studio.astracut.type and studio.astracut.joins, each exported through scripts/plan.py (the shot field join with slice; the other five transitions from project files). ms = added to one 1080p60 export frame while the effect is on screen (lowest of 2 runs, shared machine).",
+ "type": [
+  {"feature": "rise", "use": "conveyor swap: the new words come in while the old ones still leave, both downwards", "ms": "6-8",
+   "layers": [
+    {"id": "one", "kind": "text", "text": "Your week in one page", "size": 120, "font": "Inter SemiBold", "until": "78f",
+     "anim": {"in": {"mod": "studio.astracut.type/rise", "dur": "53f", "params": {"stagger": 1.4, "length": 22, "tint": true, "tint_color": "#8C929B"}},
+              "out": {"mod": "studio.astracut.type/rise", "dur": "34f", "params": {"unit": "word", "stagger": 3.5, "length": 19, "distance": 2, "angle": 180, "fade": 10}}}},
+    {"id": "two", "kind": "text", "text": "written overnight", "size": 120, "font": "Inter SemiBold", "from": "60f",
+     "anim": {"in": {"mod": "studio.astracut.type/rise", "dur": "46f", "params": {"unit": "word", "stagger": 7.5, "length": 31, "curve": "soft-tail", "distance": 0.9, "angle": 180, "fade": 12}}}}]},
+  {"feature": "ink-wave", "use": "headline out of focus, a tone runs through it and settles to the text's own color", "ms": "17-20",
+   "layers": [
+    {"id": "head", "kind": "text", "text": "Ship faster with agents", "size": 130, "font": "Inter SemiBold",
+     "anim": {"in": {"mod": "studio.astracut.type/ink-wave", "dur": "70f", "params": {"stagger": 1.6, "length": 28, "fade": 10, "blur": 12, "blur_frames": 14, "distance": 0.4, "tint_frames": 16}}}}],
+   "variants": {
+    "small caption sweep, no travel, no tone (0.5f a letter, 6 px)": {"dur": "24f", "params": {"by_line": true, "line_delay": 3, "stagger": 0.5, "length": 8, "fade": 6, "blur": 6, "blur_frames": 6, "tint_amount": 0}},
+    "line stands there in a tone, ink crosses it in 41f": {"dur": "60f", "params": {"ahead": 1, "blur": 0, "stagger": 1.1, "length": 16, "tint_frames": 16}}}},
+  {"feature": "count", "use": "the title holds the final number; the mod counts up to it and lands", "ms": "4",
+   "layers": [{"id": "n", "kind": "text", "text": "$12,480", "size": 150, "font": "Inter SemiBold", "anim": {"in": {"mod": "studio.astracut.type/count", "dur": "95f", "params": {"length": 80}}}}],
+   "variants": {"countdown": {"text": "7 days left", "params": {"from": 120, "anchor": "center"}}, "without a number in the title": {"phase": "combo", "params": {"source": "values", "from": 0, "to": 1250.5, "decimals": 1, "suffix": " kWh"}}}},
+  {"feature": "type-on", "use": "prompt line; dur >= about 1.6 x step x characters + pauses + 30f", "ms": "4-8",
+   "layers": [{"id": "ask", "kind": "text", "text": "Summarise the Monday report", "size": 48, "font": "Inter", "anim": {"in": {"mod": "studio.astracut.type/type-on", "dur": "95f", "params": {"step": 2.4, "trail": true, "trail_color": "#8C929B"}}}}]}
+ ],
+ "joins": [
+  {"feature": "portal-layer", "use": "the next world opens inside a circle; the group \"world\" lies over the old picture", "ms": "14",
+   "shot": {"rigs": {"world": {"vfx": [{"mod": "studio.astracut.joins/portal-layer", "params": {"start": 20, "length": 12}}]}}}},
+  {"feature": "portal-fill", "use": "a color becomes the next canvas", "ms": "5",
+   "shot": {"mods": [{"mod": "studio.astracut.joins/portal-fill", "start": "40f", "dur": "20f", "params": {"length": 12, "fill": "#17181A"}}]}},
+  {"feature": "slice-layer", "use": "a card is cut and parts in the last 36 frames of its clip (start below 0 = before the end)", "ms": "18",
+   "layer": {"vfx": [{"mod": "studio.astracut.joins/slice-layer", "params": {"start": -36, "length": 36, "angle": -18, "offset": 36, "shade": 0.35}}]},
+   "variants": {"cut, held open and closed again by keys": {"params": {"run": "keys", "angle": 90, "shade": 0.4}, "keys": {"gap": [["0f", 0], ["12f", 120], ["28f", 120], ["39f", 0]], "slide": [["0f", 0], ["12f", 60], ["28f", 60], ["39f", 0]]}}}},
+  {"feature": "stairs-fill", "use": "in the shot after the cut; full cover lies on the cut", "ms": "11",
+   "shot": {"mods": [{"mod": "studio.astracut.joins/stairs-fill", "start": "-27f", "dur": "54f", "params": {"color1": "#FFF2CC", "color2": "#FDD500", "color3": "#FFAC00", "color4": "#FE8303", "color5": "#FA4F09", "color6": "#E94101", "color7": "#D11F00", "color8": "#A70F00"}}]}},
+  {"feature": "through-cut", "use": "in the shot after the cut; start = minus the parameter cut", "ms": "12",
+   "shot": {"mods": [{"mod": "studio.astracut.joins/through-cut", "start": "-28f", "dur": "68f", "params": {"cut": 28, "out_scale": 0.82, "in_scale": 1.5}}]}},
+  {"feature": "shockwave-layer", "use": "dark theme lies over the light one", "ms": "21",
+   "layer": {"vfx": [{"mod": "studio.astracut.joins/shockwave-layer", "params": {"length": 20, "tint": "#F29CAB"}}]}},
+  {"feature": "sweep-layer", "use": "the next world appears behind a band of light", "ms": "18",
+   "layer": {"vfx": [{"mod": "studio.astracut.joins/sweep-layer", "params": {"length": 24, "angle": 20}}]}},
+  {"feature": "portal | slice | stairs | through | shockwave | sweep", "use": "shot field join, only when each side of the cut is one clip or one group; even number of frames, not longer than either clip", "ms": "13-28",
+   "shot": {"join": {"mod": "studio.astracut.joins/slice", "dur": "36f", "params": {"offset": 36}}}}
+ ]
+}

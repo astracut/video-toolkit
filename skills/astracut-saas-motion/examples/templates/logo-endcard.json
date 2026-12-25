@@ -1,0 +1,30 @@
+{
+  "project": "build/logo-endcard.starcut.json",
+  "assets": "build/assets",
+  "export": "build/logo-endcard.mp4",
+  "canvas": [1920, 1080, 60],
+  "motion_version": 5,
+  "world": "one",
+  "lens": {"layer_camera": true, "focal_mm": 50, "shutter": 180},
+  "shots": [
+    {
+      "id": "end", "start": 0, "dur": "144f", "label": "End card", "kind": "endcard",
+      "intent": "mark, name, one line; complete within a second, then nothing moves",
+      "message": "Astra. Payouts that close themselves.",
+      "rigs": {"lockup": {"label": "lockup", "pos": [0, -40], "role": "message"}},
+      "camera": [
+        {"t": 0, "cut": true},
+        {"t": "60f", "lock": {"reason": "endcard", "dur": "84f"}}
+      ],
+      "layers": [
+        {"id": "plate", "z": -1.5, "role": "ambient", "ui": {"type": "bg", "base": "#FAFAFA", "grid": {"shape": "lines", "step": 120, "line": 2, "color": "#F0F0F0", "fade": false}}},
+        {"id": "mark", "rig": "lockup", "pos": [-220, -40], "motif": true, "ui": {"type": "card", "w": 200, "h": 112, "radius": 56, "fill": "#0068D6", "highlight": false, "items": [{"t": "panel", "x": 98, "y": 10, "w": 92, "h": 92, "r": 46, "fill": "#FFFFFF"}]}, "in": {"p": "pop", "t": 0, "dur": "36f"}},
+        {"id": "name", "kind": "text", "text": "Astra", "font": "Inter", "bold": true, "size": 190, "color": "#171717", "spacing": -0.5, "origin": "left", "pos": [-84, -40], "rig": "lockup", "endcard": true, "in": {"t": "8f", "dur": "36f", "from": {"dx": -28}}},
+        {"id": "line", "kind": "text", "text": "Payouts that close themselves.", "font": "Inter Medium", "size": 54, "color": "#4D4D4D", "pos": [0, 130], "split": false, "endcard": true, "role": "message", "in": {"p": "rise", "t": "18f", "dur": "36f", "from": {"dy": 18}}}
+      ],
+      "sfx": [
+        {"t": "0f", "name": "pluck", "vol": 0.3}
+      ]
+    }
+  ]
+}

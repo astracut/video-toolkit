@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "runtime": "rhai",
+  "version": "1.0.0",
+  "api": "^0.1",
+  "abi": 1,
+  "id": "astracut.framing",
+  "name": "시점과 구도",
+  "description": "특정 지점으로 좁히거나 전체를 다시 보여 줍니다. 화면과 카드의 회전을 따로 조절합니다.",
+  "features": [
+    {
+      "id": "detail",
+      "kind": "effect",
+      "name": "수치와 표정 확대",
+      "description": "얼굴이나 HUD에 빠르게 다가가 읽을 틈을 둡니다. 복귀 구간을 0으로 두면 확대된 채 끝납니다.",
+      "category": "시점과 구도",
+      "default_duration": 0.85,
+      "params": [
+        {
+          "id": "center_x",
+          "name": "중심 가로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "center_y",
+          "name": "중심 세로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "zoom",
+          "name": "확대 배율",
+          "type": "float",
+          "default": 1.7,
+          "min": 1,
+          "max": 5,
+          "step": 0.01,
+          "unit": "multiplier"
+        },
+        {
+          "id": "dim",
+          "name": "주변 감광",
+          "type": "float",
+          "default": 0.22,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "enter",
+          "name": "접근 구간",
+          "type": "float",
+          "default": 0.24,
+          "min": 0.02,
+          "max": 0.8,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "leave",
+          "name": "복귀 구간",
+          "type": "float",
+          "default": 0.33,
+          "min": 0,
+          "max": 0.8,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "detail.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pullback",
+      "kind": "effect",
+      "name": "단서에서 전경으로",
+      "description": "자료를 크게 보여 주다가 주변까지 드러냅니다. 첫 구간에 읽을 시간을 확보합니다.",
+      "category": "시점과 구도",
+      "default_duration": 1.35,
+      "params": [
+        {
+          "id": "center_x",
+          "name": "중심 가로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "center_y",
+          "name": "중심 세로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "zoom",
+          "name": "확대 배율",
+          "type": "float",
+          "default": 2.25,
+          "min": 1,
+          "max": 5,
+          "step": 0.01,
+          "unit": "multiplier"
+        },
+        {
+          "id": "dim",
+          "name": "주변 감광",
+          "type": "float",
+          "default": 0.28,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "hold",
+          "name": "처음 정지 구간",
+          "type": "float",
+          "default": 0.18,
+          "min": 0,
+          "max": 0.85,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "pullback.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "roll",
+      "kind": "effect",
+      "name": "밀어 넣으며 기울이기",
+      "description": "수평선을 기울이면서 모서리 빈 곳을 자동으로 채웁니다. 상하 띠와 자막은 위에 둡니다.",
+      "category": "시점과 구도",
+      "default_duration": 1.57,
+      "params": [
+        {
+          "id": "angle",
+          "name": "끝 각도 (°)",
+          "type": "float",
+          "default": 8.5,
+          "min": -60,
+          "max": 60,
+          "step": 0.1
+        },
+        {
+          "id": "zoom",
+          "name": "확대 배율",
+          "type": "float",
+          "default": 1.06,
+          "min": 1,
+          "max": 5,
+          "step": 0.01,
+          "unit": "multiplier"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "roll.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "card",
+      "kind": "effect",
+      "name": "댓글 카드 돌려 키우기",
+      "description": "지정한 사각형만 회전하고 확대합니다. 불투명한 카드의 네 변에 영역을 맞춥니다.",
+      "category": "시점과 구도",
+      "default_duration": 1.47,
+      "params": [
+        {
+          "id": "center_x",
+          "name": "중심 가로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "center_y",
+          "name": "중심 세로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "box_w",
+          "name": "영역 너비",
+          "type": "float",
+          "default": 0.86,
+          "min": 0.02,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "box_h",
+          "name": "영역 높이",
+          "type": "float",
+          "default": 0.18,
+          "min": 0.02,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "angle",
+          "name": "끝 각도 (°)",
+          "type": "float",
+          "default": 36.0,
+          "min": -60,
+          "max": 60,
+          "step": 0.1
+        },
+        {
+          "id": "zoom",
+          "name": "확대 배율",
+          "type": "float",
+          "default": 2.6,
+          "min": 1,
+          "max": 5,
+          "step": 0.01,
+          "unit": "multiplier"
+        },
+        {
+          "id": "shadow",
+          "name": "그림자 농도",
+          "type": "float",
+          "default": 0.42,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "card.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shaders": {
+    "detail.glsl": "uniform float center_x;\nuniform float center_y;\nuniform float scaleFactor;\nuniform float falloff;\n\nvec4 effect(vec2 uv) {\n    vec2 halfWindow = vec2(0.5 / scaleFactor);\n    vec2 anchor = clamp(vec2(center_x, center_y), halfWindow, 1.0 - halfWindow);\n    vec2 p = anchor + (uv - 0.5) / scaleFactor;\n    float shade = smoothstep(0.18, 0.72, length(uv - 0.5));\n    vec4 c = source(p);\n    return vec4(c.rgb * (1.0 - shade * falloff), c.a);\n}\n",
+    "pullback.glsl": "uniform float center_x;\nuniform float center_y;\nuniform float scaleFactor;\nuniform float falloff;\n\nvec4 effect(vec2 uv) {\n    vec2 halfWindow = vec2(0.5 / scaleFactor);\n    vec2 anchor = clamp(vec2(center_x, center_y), halfWindow, 1.0 - halfWindow);\n    vec2 p = anchor + (uv - 0.5) / scaleFactor;\n    float shade = smoothstep(0.18, 0.72, length(uv - 0.5));\n    vec4 c = source(p);\n    return vec4(c.rgb * (1.0 - shade * falloff), c.a);\n}\n",
+    "roll.glsl": "uniform float angle;\nuniform float zoom;\nuniform float turn;\n\nvec2 inverseTurn(vec2 p, float a) {\n    return vec2(cos(a)*p.x + sin(a)*p.y, -sin(a)*p.x + cos(a)*p.y);\n}\nfloat coverScale(vec2 size, float a) {\n    return abs(cos(a)) + abs(sin(a)) * max(size.x/size.y, size.y/size.x);\n}\n\nvec4 effect(vec2 uv) {\n    float a = radians(angle * turn);\n    float z = coverScale(resolution, a) * mix(1.0, zoom, turn);\n    return source(0.5 + inverseTurn((uv - 0.5) * resolution, a) / (resolution * z));\n}\n",
+    "card.glsl": "uniform float center_x;\nuniform float center_y;\nuniform float box_w;\nuniform float box_h;\nuniform float angle;\nuniform float zoom;\nuniform float shadow;\nuniform float turn;\n\nvec2 inverseTurn(vec2 p, float a) {\n    return vec2(cos(a)*p.x + sin(a)*p.y, -sin(a)*p.x + cos(a)*p.y);\n}\nfloat coverScale(vec2 size, float a) {\n    return abs(cos(a)) + abs(sin(a)) * max(size.x/size.y, size.y/size.x);\n}\n\nvec4 effect(vec2 uv) {\n    vec2 size = vec2(box_w,box_h) * resolution;\n    vec2 origin = clamp(vec2(center_x,center_y) * resolution, 0.5*size, resolution-0.5*size);\n    float a = radians(angle * turn);\n    float z = max(mix(1.0, zoom, turn), coverScale(size,a));\n    vec2 p = inverseTurn(uv * resolution - origin, a) / z;\n    vec2 edge = abs(p) - size * 0.5;\n    float distancePx = max(edge.x,edge.y) * z;\n    float matte = 1.0 - smoothstep(-0.9,0.9,distancePx);\n    vec4 bg = source(uv);\n    bg.rgb *= 1.0 - shadow * smoothstep(0.0,0.18,turn) * exp(-max(distancePx,0.0)/(0.027*min(resolution.x,resolution.y)));\n    vec2 safe = clamp(p, -size * 0.5 + 0.5, size * 0.5 - 0.5);\n    return mix(bg, source((origin + safe)/resolution), matte);\n}\n"
+  }
+}

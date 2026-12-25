@@ -1,0 +1,296 @@
+{
+ "project": "line.starcut.json",
+ "assets": "line_assets",
+ "canvas": [
+  1920,
+  1080,
+  60
+ ],
+ "camera_legacy": "keep",
+ "shots": [
+  {
+   "id": "motif",
+   "dur": "180f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.line/wave",
+     "params": {
+      "ink": "#F2F2F0",
+      "point_ink": "#F2F2F0",
+      "ends": "square",
+      "waves": 3,
+      "beat_rate": 6,
+      "x1": 0.5,
+      "y1": 0,
+      "x2": 0,
+      "y2": 1
+     },
+     "keys": {
+      "center_y": [
+       [
+        0,
+        0.42
+       ],
+       [
+        "24f",
+        0.5,
+        "inout"
+       ]
+      ],
+      "length": [
+       [
+        0,
+        300
+       ],
+       [
+        "24f",
+        900,
+        "inout"
+       ],
+       [
+        "120f",
+        900
+       ],
+       [
+        "150f",
+        620,
+        [
+         0.5,
+         0,
+         0,
+         1
+        ]
+       ]
+      ],
+      "bend": [
+       [
+        0,
+        110
+       ],
+       [
+        "24f",
+        0,
+        "inout"
+       ]
+      ],
+      "thickness": [
+       [
+        0,
+        16
+       ],
+       [
+        "24f",
+        8,
+        "inout"
+       ],
+       [
+        "120f",
+        8
+       ],
+       [
+        "150f",
+        5,
+        [
+         0.5,
+         0,
+         0,
+         1
+        ]
+       ]
+      ],
+      "amplitude": [
+       [
+        "14f",
+        0
+       ],
+       [
+        "44f",
+        110,
+        "inout"
+       ],
+       [
+        "70f",
+        110
+       ],
+       [
+        "88f",
+        0,
+        "inout"
+       ]
+      ],
+      "phase": [
+       [
+        0,
+        0
+       ],
+       [
+        "90f",
+        1.4,
+        "linear"
+       ]
+      ],
+      "bars": [
+       [
+        "66f",
+        0
+       ],
+       [
+        "90f",
+        1,
+        "inout"
+       ],
+       [
+        "112f",
+        1
+       ],
+       [
+        "132f",
+        0,
+        "inout"
+       ]
+      ],
+      "bar_height": [
+       [
+        "66f",
+        0
+       ],
+       [
+        "92f",
+        170,
+        "enter"
+       ],
+       [
+        "108f",
+        170
+       ],
+       [
+        "128f",
+        0,
+        "inout"
+       ]
+      ],
+      "rise": [
+       [
+        "122f",
+        0
+       ],
+       [
+        "152f",
+        420,
+        [
+         0.5,
+         0,
+         0,
+         1
+        ]
+       ]
+      ],
+      "handles": [
+       [
+        "146f",
+        0
+       ],
+       [
+        "166f",
+        1,
+        "enter"
+       ]
+      ],
+      "start_size": [
+       [
+        "140f",
+        0
+       ],
+       [
+        "156f",
+        18,
+        "enter"
+       ]
+      ],
+      "end_size": [
+       [
+        "140f",
+        0
+       ],
+       [
+        "156f",
+        18,
+        "enter"
+       ]
+      ]
+     }
+    }
+   ],
+   "start": "0f",
+   "message": "What motif looks like"
+  },
+  {
+   "id": "draw",
+   "dur": "60f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.line/wave",
+     "params": {
+      "ink": "#F2F2F0",
+      "point_ink": "#F2F2F0",
+      "length": 1100,
+      "thickness": 5,
+      "amplitude": 120,
+      "waves": 2,
+      "end_size": 14
+     },
+     "keys": {
+      "trim_end": [
+       [
+        "6f",
+        0
+       ],
+       [
+        "52f",
+        1,
+        [
+         0.5,
+         0,
+         0,
+         1
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "start": "180f",
+   "message": "What draw looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "project": "build/prompt-box.starcut.json",
+  "assets": "build/assets",
+  "export": "build/prompt-box.mp4",
+  "canvas": [1920, 1080, 60],
+  "motion_version": 5,
+  "world": "one",
+  "lens": {"layer_camera": true, "focal_mm": 50, "shutter": 180},
+  "shots": [
+    {
+      "id": "prompt", "start": 0, "dur": "288f", "label": "Prompt",
+      "intent": "the question types itself, one click, the bar moves up on the click frame and the answer builds under it line by line, then rests",
+      "message": "Ask, and the report is there.",
+      "rigs": {"ask": {"label": "prompt bar", "pos": [0, 0], "keys": [{"t": "98f", "dur": "46f", "by": {"dy": -310}, "ease": "pan"}]}},
+      "camera": [
+        {"t": 0, "cut": true},
+        {"t": 0, "floor": {"rate": "1.5%W/s", "dir": "in"}}
+      ],
+      "layers": [
+        {"id": "plate", "z": -1.5, "role": "ambient", "ui": {"type": "bg", "base": "#FAFAFA", "grid": {"shape": "lines", "step": 120, "line": 2, "color": "#F0F0F0", "fade": false}}},
+        {"id": "bar", "rig": "ask", "pos": [0, 0], "role": "support", "ui": {"type": "card", "w": 1500, "h": 168, "radius": 84, "fill": "#FFFFFF", "theme": "light", "border": {"color": "#E6E6E6", "width": 2}, "shadow": {"y": 16, "blur": 44, "color": "#1717171F"}, "highlight": false}, "in": {"p": "rise", "t": 0, "dur": "36f", "from": {"dy": 30, "opacity": 0.5}}},
+        {"id": "text", "rig": "ask", "kind": "text", "text": "Which regions pay late?", "font": "Inter Medium", "size": 68, "color": "#171717", "origin": "left", "pos": [-660, 0], "z": 0.01, "role": "message", "type": {"cps": 30, "t": "16f", "caret": {"blink": "30f", "color": "#0068D6", "w": 5, "h": 72}}},
+        {"id": "send", "rig": "ask", "pos": [648, 0], "z": 0.01, "role": "support", "ui": {"type": "pill", "w": 120, "h": 120, "fill": "#171717", "icon": "arrow_up", "icon_color": "#FFFFFF", "icon_stroke": 3, "text": ""}, "in": {"p": "rise", "t": 0, "dur": "36f", "from": {"dy": 30, "opacity": 0.5}}, "press": {"t": "92f"}},
+        {"id": "answer", "pos": [0, 110], "z": 0.02, "role": "message", "ui": {"type": "card", "w": 1500, "h": 560, "radius": 32, "fill": "#FFFFFF", "theme": "light", "border": {"color": "#E6E6E6", "width": 2}, "shadow": {"y": 16, "blur": 44, "color": "#1717171F"}, "highlight": false, "items": [{"t": "text", "x": 60, "y": 58, "id": "head", "text": "Two regions pay late", "size": 56, "font": "Inter Bold", "fill": "#171717"}, {"t": "text", "x": 60, "y": 196, "id": "n0", "text": "North", "size": 42, "font": "Inter SemiBold", "fill": "#171717"}, {"t": "panel", "x": 300, "y": 202, "id": "b0", "explode": "item", "w": 820, "h": 40, "r": 10, "fill": "#0068D6"}, {"t": "text", "x": 1440, "y": 222, "id": "v0", "text": "9 days late", "size": 36, "font": "Inter Medium", "fill": "#4D4D4D", "anchor": "rm"}, {"t": "text", "x": 60, "y": 312, "id": "n1", "text": "Coast", "size": 42, "font": "Inter SemiBold", "fill": "#171717"}, {"t": "panel", "x": 300, "y": 318, "id": "b1", "explode": "item", "w": 549, "h": 40, "r": 10, "fill": "#BFD9F2"}, {"t": "text", "x": 1440, "y": 338, "id": "v1", "text": "6 days late", "size": 36, "font": "Inter Medium", "fill": "#4D4D4D", "anchor": "rm"}, {"t": "text", "x": 60, "y": 428, "id": "n2", "text": "South", "size": 42, "font": "Inter SemiBold", "fill": "#171717"}, {"t": "panel", "x": 300, "y": 434, "id": "b2", "explode": "item", "w": 82, "h": 40, "r": 10, "fill": "#DCDCDC"}, {"t": "text", "x": 1440, "y": 454, "id": "v2", "text": "On time", "size": 36, "font": "Inter Medium", "fill": "#4D4D4D", "anchor": "rm"}]}, "explode": "deep", "assemble": {"content_at": "14f", "enter": {"t": "130f", "dur": "44f"}, "lanes": [{"id": "head", "groups": ["head"], "steps": [4]}, {"id": "rows", "groups": ["n0", "b0", "v0", "n1", "b1", "v1", "n2", "b2", "v2"], "steps": [4]}]}},
+        {"id": "cursor", "pos": [662, 26], "z": 0.05, "from": "40f", "until": "128f", "ui": {"type": "cursor", "size": 72, "style": "hand"}, "in": {"p": "fade", "from": {"dx": 280, "dy": 300}, "t": "40f", "dur": "44f"}, "press": {"t": "92f"}, "out": {"p": "fade", "to": {"dx": 300, "dy": 240}, "t": "100f", "dur": "26f", "fade": "12f"}}
+      ],
+      "sfx": [
+        {"t": "96f", "name": "click", "vol": 0.45},
+        {"t": "130f", "name": "airy", "vol": 0.15}
+      ]
+    }
+  ]
+}

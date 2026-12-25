@@ -1,0 +1,508 @@
+{
+ "project": "light.starcut.json",
+ "assets": "light_assets",
+ "canvas": [
+  1920,
+  1080,
+  60
+ ],
+ "camera_legacy": "keep",
+ "shots": [
+  {
+   "id": "canvas",
+   "dur": "40f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 150,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.light/canvas",
+     "under": true,
+     "params": {
+      "base": "#0B0F15",
+      "lift": "#1A222D",
+      "far_side": "#04050A",
+      "light_x": 0.92,
+      "light_y": 1.0,
+      "reach": 0.75
+     }
+    }
+   ],
+   "start": "0f",
+   "message": "What canvas looks like"
+  },
+  {
+   "id": "silk-a",
+   "dur": "30f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Before",
+     "size": 150,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.light/silk",
+     "start": "14f",
+     "dur": "34f",
+     "params": {
+      "shade": "#04080C",
+      "body": "#166AAE",
+      "ridge": "#9FC0DC",
+      "angle": 48,
+      "width": 2.2,
+      "folds": 8,
+      "variation": 1
+     },
+     "keys": {
+      "travel": [
+       [
+        "14f",
+        0
+       ],
+       [
+        "30f",
+        0.5,
+        "linear"
+       ],
+       [
+        "48f",
+        1,
+        [
+         0.2,
+         0.5,
+         0.5,
+         1
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "start": "40f",
+   "message": "What silk-a looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "silk-b",
+   "dur": "34f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "After",
+     "size": 150,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "start": "70f",
+   "message": "What silk-b looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "silk",
+   "dur": "24f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "As a backdrop",
+     "size": 110,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.light/silk",
+     "under": true,
+     "params": {
+      "shade": "#050505",
+      "body": "#444444",
+      "ridge": "#A6A6A6",
+      "speed": 0.12,
+      "grain": 0.018
+     }
+    }
+   ],
+   "start": "104f",
+   "message": "What silk looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "edge",
+   "dur": "100f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "card",
+     "kind": "ui",
+     "ui": {
+      "type": "card",
+      "w": 900,
+      "h": 480,
+      "radius": 36,
+      "fill": "#1A1B1F"
+     },
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.light/edge",
+     "follow": "card",
+     "params": {
+      "corner": 36,
+      "hot": "#C8F0FF",
+      "cool": "#2A4C7B",
+      "core": 5,
+      "halo": 60,
+      "share": 0.3
+     },
+     "keys": {
+      "position": [
+       [
+        0,
+        -0.1
+       ],
+       [
+        "90f",
+        0.9,
+        "inout"
+       ]
+      ],
+      "amount": [
+       [
+        "2f",
+        0
+       ],
+       [
+        "14f",
+        1,
+        "enter"
+       ],
+       [
+        "80f",
+        1
+       ],
+       [
+        "96f",
+        0,
+        "exit"
+       ]
+      ]
+     }
+    }
+   ],
+   "start": "128f",
+   "message": "What edge looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "rim",
+   "dur": "50f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "card",
+     "kind": "ui",
+     "ui": {
+      "type": "card",
+      "w": 1197,
+      "h": 675,
+      "radius": 36,
+      "fill": "#1A1B1F"
+     },
+     "pos": [
+      0,
+      0
+     ],
+     "rig": "panel"
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 90,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      0
+     ],
+     "rig": "panel"
+    }
+   ],
+   "rigs": {
+    "panel": {
+     "label": "Panel",
+     "tilt": [
+      4,
+      -14
+     ],
+     "mods": [
+      {
+       "mod": "studio.astracut.light/rim",
+       "follow": "card",
+       "params": {
+        "corner": 36,
+        "rim": "#30C6EF",
+        "glow": "#0A6E9E",
+        "line": 2,
+        "tight": 14,
+        "tight_level": 0.55,
+        "wide": 45,
+        "wide_level": 0.35,
+        "uneven": 0.5
+       },
+       "keys": {
+        "amount": [
+         [
+          "8f",
+          0
+         ],
+         [
+          "21f",
+          1,
+          "enter"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "start": "228f",
+   "message": "What rim looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "sheen",
+   "dur": "60f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 150,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      0
+     ],
+     "vfx": [
+      {
+       "mod": "studio.astracut.light/sheen",
+       "params": {
+        "tint": "#D9FAFF",
+        "width_of": 1100,
+        "height_of": 160,
+        "band": 60,
+        "soft": 120,
+        "before": 0.12,
+        "after": 1.0
+       },
+       "keys": {
+        "position": [
+         [
+          "4f",
+          0
+         ],
+         [
+          "50f",
+          1,
+          "inout"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "start": "278f",
+   "message": "What sheen looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  },
+  {
+   "id": "finish",
+   "dur": "30f",
+   "layers": [
+    {
+     "id": "bg",
+     "kind": "ui",
+     "bg": true,
+     "ui": {
+      "type": "bg",
+      "w": 1920,
+      "h": 1080,
+      "color": "#0B0C0F"
+     }
+    },
+    {
+     "id": "title",
+     "kind": "text",
+     "text": "Ship on Friday",
+     "size": 110,
+     "color": "#F2F2F0",
+     "pos": [
+      0,
+      -330
+     ]
+    },
+    {
+     "id": "card",
+     "kind": "ui",
+     "ui": {
+      "type": "card",
+      "w": 900,
+      "h": 480,
+      "radius": 36,
+      "fill": "#1A1B1F"
+     },
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mods": [
+    {
+     "mod": "studio.astracut.light/finish",
+     "after_look": true,
+     "params": {
+      "bloom": 0.12,
+      "bloom_from": "blue",
+      "bloom_size": 130,
+      "grain": 0.012,
+      "shift": 0.6
+     }
+    }
+   ],
+   "start": "338f",
+   "message": "What finish looks like",
+   "join": {
+    "carry": "plain",
+    "reason": "a swatch sheet, each shot stands alone"
+   }
+  }
+ ]
+}

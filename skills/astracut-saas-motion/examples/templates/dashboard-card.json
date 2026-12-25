@@ -1,0 +1,30 @@
+{
+  "project": "build/dashboard-card.starcut.json",
+  "assets": "build/assets",
+  "export": "build/dashboard-card.mp4",
+  "canvas": [1920, 1080, 60],
+  "motion_version": 5,
+  "world": "one",
+  "lens": {"layer_camera": true, "focal_mm": 50, "shutter": 180},
+  "shots": [
+    {
+      "id": "dash", "start": 0, "dur": "210f", "label": "Dashboard",
+      "intent": "heading and three numbers left to right, a rest, then the curve draws and the bars follow; one push to the number that matters, then a rest",
+      "message": "Payouts are on time.",
+      "rigs": {"dash": {"label": "dashboard", "pos": [0, 0]}},
+      "camera": [
+        {"t": 0, "cut": true},
+        {"t": 0, "floor": {"rate": "1.5%W/s", "dir": "in"}},
+        {"t": "118f", "push": {"to": "dash", "at": [0.42, 0.3], "ratio": 1.22, "frame": [0.5, 0.42]}}
+      ],
+      "layers": [
+        {"id": "plate", "z": -1.5, "role": "ambient", "ui": {"type": "bg", "base": "#FAFAFA", "grid": {"shape": "lines", "step": 120, "line": 2, "color": "#F0F0F0", "fade": false}}},
+        {"id": "dash", "rig": "dash", "pos": [0, 0], "size": 1.25, "role": "message", "bleed": true, "ui": {"type": "card", "w": 1146, "h": 640, "radius": 32, "fill": "#FFFFFF", "theme": "light", "border": {"color": "#E6E6E6", "width": 2}, "shadow": {"y": 16, "blur": 44, "color": "#1717171F"}, "highlight": false, "items": [{"t": "text", "x": 48, "y": 44, "id": "title", "text": "This week", "size": 40, "font": "Inter SemiBold", "fill": "#171717"}, {"t": "text", "x": 48, "y": 140, "id": "k1.label", "text": "Payouts", "size": 22, "font": "Inter Medium", "fill": "#6F6F6F", "role": "label"}, {"t": "text", "x": 48, "y": 172, "id": "k1.value", "text": "1,284", "size": 60, "font": "Inter SemiBold", "fill": "#171717", "role": "value"}, {"t": "text", "x": 420, "y": 140, "id": "k2.label", "text": "On time", "size": 22, "font": "Inter Medium", "fill": "#6F6F6F", "role": "label"}, {"t": "text", "x": 420, "y": 172, "id": "k2.value", "text": "98%", "size": 60, "font": "Inter SemiBold", "fill": "#171717", "role": "value"}, {"t": "text", "x": 792, "y": 140, "id": "k3.label", "text": "Avg. time", "size": 22, "font": "Inter Medium", "fill": "#6F6F6F", "role": "label"}, {"t": "text", "x": 792, "y": 172, "id": "k3.value", "text": "2.1 d", "size": 60, "font": "Inter SemiBold", "fill": "#171717", "role": "value"}, {"t": "area_chart", "x": 48, "y": 292, "id": "chart", "w": 660, "h": 300, "values": [12, 15, 14, 19, 17, 23, 26, 24, 29, 34], "grid": 3, "color": "#0068D6"}, {"t": "bar_chart", "x": 768, "y": 292, "id": "bars", "w": 330, "h": 300, "values": [6, 9, 7, 12, 10], "highlight": 3, "color": "#0068D6", "glow": false}]}, "explode": "deep", "assemble": {"lanes": [{"id": "head", "groups": ["title", "k1", "k2", "k3"], "steps": [5]}, {"id": "charts", "groups": ["chart", "bars"], "steps": [8], "chart": {"dots": false}}]}}
+      ],
+      "sfx": [
+        {"t": "20f", "name": "airy", "vol": 0.18},
+        {"t": "150f", "name": "pop", "vol": 0.25}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "project": "build/component-card.starcut.json",
+  "assets": "build/assets",
+  "export": "build/component-card.mp4",
+  "canvas": [1920, 1080, 60],
+  "motion_version": 5,
+  "world": "one",
+  "lens": {"layer_camera": true, "focal_mm": 50, "shutter": 180},
+  "shots": [
+    {
+      "id": "card", "start": 0, "dur": "240f", "label": "Component card",
+      "intent": "one unit on one rig: it arrives as one piece, makes room by sliding left, its small line comes in after the slide, its second half appears next to it, the button is pressed; rest",
+      "message": "The report is one tap away.",
+      "rigs": {"card": {"label": "card", "pos": [0, 0], "w": 700, "class": "card", "role": "message", "in": {"p": "rise", "t": 0}, "keys": [{"t": "64f", "by": {"dx": -400}, "ease": "pan"}]}},
+      "camera": [
+        {"t": 0, "cut": true},
+        {"t": 0, "floor": {"rate": "1.5%W/s", "dir": "in"}}
+      ],
+      "layers": [
+        {"id": "plate", "z": -1.5, "role": "ambient", "ui": {"type": "bg", "base": "#FAFAFA", "grid": {"shape": "lines", "step": 120, "line": 2, "color": "#F0F0F0", "fade": false}}},
+        {"id": "panel", "rig": "card", "pos": [0, 0], "label": "panel", "ui": {"type": "card", "w": 700, "h": 440, "radius": 32, "fill": "#FFFFFF", "theme": "light", "border": {"color": "#E6E6E6", "width": 2}, "shadow": {"y": 16, "blur": 44, "color": "#1717171F"}, "highlight": false}},
+        {"id": "title", "kind": "text", "text": "Weekly report", "font": "Inter SemiBold", "size": 72, "color": "#171717", "pos": [-290, -112], "origin": "left", "rig": "card", "label": "title", "read": true},
+        {"id": "sub", "kind": "text", "text": "1,284 payouts, 98% on time", "font": "Inter Medium", "size": 36, "color": "#4D4D4D", "pos": [-290, -30], "origin": "left", "rig": "card", "label": "line", "role": "support", "in": {"p": "rise", "t": "94f"}},
+        {"id": "cta", "rig": "card", "pos": [-160, 116], "label": "button", "ui": {"type": "pill", "w": 260, "h": 88, "fill": "#171717", "text": "Open", "size": 34, "color": "#FFFFFF"}, "press": {"t": "124f"}},
+        {"id": "sheet", "pos": [390, 0], "z": -0.02, "role": "message", "ui": {"type": "card", "w": 700, "h": 700, "radius": 32, "fill": "#FFFFFF", "theme": "light", "border": {"color": "#E6E6E6", "width": 2}, "shadow": {"y": 16, "blur": 44, "color": "#1717171F"}, "highlight": false, "items": [{"t": "text", "x": 56, "y": 84, "id": "h", "text": "November", "size": 48, "font": "Inter Bold", "fill": "#171717", "anchor": "lm"}, {"t": "bar_chart", "x": 56, "y": 170, "w": 588, "h": 340, "values": [5, 7, 6, 9, 8, 12], "highlight": 5, "color": "#0068D6", "glow": false}, {"t": "text", "x": 56, "y": 610, "id": "f", "text": "Best week so far", "size": 40, "font": "Inter Medium", "fill": "#4D4D4D", "anchor": "lm"}]}, "in": {"p": "rise", "t": "126f", "dur": "50f", "from": {"dx": -270, "scale": 0.95}}}
+      ],
+      "sfx": [
+        {"t": "128f", "name": "click", "vol": 0.4}
+      ]
+    }
+  ]
+}

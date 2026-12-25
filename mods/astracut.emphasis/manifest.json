@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "runtime": "rhai",
+  "version": "1.0.0",
+  "api": "^0.1",
+  "abi": 1,
+  "id": "astracut.emphasis",
+  "name": "시선과 단서",
+  "description": "표의 한 행, 금지 조건, 작은 시야나 선택지를 주변과 분리합니다.",
+  "features": [
+    {
+      "id": "row",
+      "kind": "effect",
+      "name": "한 줄만 밝히기",
+      "description": "표의 수치나 대화 한 줄을 남긴 채 위아래를 어둡게 합니다.",
+      "category": "시선과 단서",
+      "default_duration": 1.85,
+      "params": [
+        {
+          "id": "center_y",
+          "name": "중심 세로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "box_h",
+          "name": "행 높이",
+          "type": "float",
+          "default": 0.125,
+          "min": 0.01,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "feather",
+          "name": "경계 너비",
+          "type": "float",
+          "default": 0.006,
+          "min": 0.001,
+          "max": 0.18,
+          "step": 0.001,
+          "unit": "percent"
+        },
+        {
+          "id": "dim",
+          "name": "주변 감광",
+          "type": "float",
+          "default": 0.75,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "fade",
+          "name": "양쪽 페이드 구간",
+          "type": "float",
+          "default": 0.13,
+          "min": 0,
+          "max": 0.45,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "row.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "exclude",
+      "kind": "effect",
+      "name": "금지 조건에 X",
+      "description": "대상을 먼저 남기고 붉은 획 두 개를 차례로 긋습니다.",
+      "category": "시선과 단서",
+      "default_duration": 0.78,
+      "params": [
+        {
+          "id": "center_x",
+          "name": "중심 가로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "center_y",
+          "name": "중심 세로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "size_ratio",
+          "name": "표시 크기",
+          "type": "float",
+          "default": 0.4,
+          "min": 0.06,
+          "max": 1.2,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "weight",
+          "name": "선 굵기",
+          "type": "float",
+          "default": 0.105,
+          "min": 0.02,
+          "max": 0.2,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "dim",
+          "name": "주변 감광",
+          "type": "float",
+          "default": 0.52,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "draw",
+          "name": "그리는 구간",
+          "type": "float",
+          "default": 0.39,
+          "min": 0.05,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "exclude.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lantern",
+      "kind": "effect",
+      "name": "좁아지는 시야",
+      "description": "작은 원 밖을 어둡게 조입니다. 중심과 반지름을 키프레임으로 움직일 수 있습니다.",
+      "category": "시선과 단서",
+      "default_duration": 1.65,
+      "params": [
+        {
+          "id": "center_x",
+          "name": "중심 가로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "center_y",
+          "name": "중심 세로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "radius",
+          "name": "밝은 반경",
+          "type": "float",
+          "default": 0.16,
+          "min": 0.01,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "feather",
+          "name": "빛 번짐",
+          "type": "float",
+          "default": 0.17,
+          "min": 0.003,
+          "max": 0.8,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "dim",
+          "name": "주변 감광",
+          "type": "float",
+          "default": 0.91,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "tighten",
+          "name": "시작 반경 추가",
+          "type": "float",
+          "default": 0.24,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "fade",
+          "name": "양쪽 페이드 구간",
+          "type": "float",
+          "default": 0.13,
+          "min": 0,
+          "max": 0.45,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "lantern.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "panel",
+      "kind": "effect",
+      "name": "선택지 테두리",
+      "description": "마지막 선택지는 주황색으로, 앞선 선택지는 파란색으로 표시합니다.",
+      "category": "시선과 단서",
+      "default_duration": 0.94,
+      "params": [
+        {
+          "id": "center_x",
+          "name": "중심 가로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "center_y",
+          "name": "중심 세로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "box_w",
+          "name": "영역 너비",
+          "type": "float",
+          "default": 0.48,
+          "min": 0.02,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "box_h",
+          "name": "영역 높이",
+          "type": "float",
+          "default": 0.44,
+          "min": 0.02,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "warm",
+          "name": "주황색 비중",
+          "type": "float",
+          "default": 1.0,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "weight",
+          "name": "선 너비",
+          "type": "float",
+          "default": 0.011,
+          "min": 0.002,
+          "max": 0.05,
+          "step": 0.001,
+          "unit": "percent"
+        },
+        {
+          "id": "dim",
+          "name": "주변 감광",
+          "type": "float",
+          "default": 0.29,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "fade",
+          "name": "양쪽 페이드 구간",
+          "type": "float",
+          "default": 0.13,
+          "min": 0,
+          "max": 0.45,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "panel.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shaders": {
+    "row.glsl": "uniform float center_y;\nuniform float box_h;\nuniform float feather;\nuniform float dim;\nuniform float level;\n\nvec4 effect(vec2 uv) {\n    float edge = abs(uv.y - center_y) - 0.5*box_h;\n    vec4 c = source(uv);\n    return vec4(c.rgb * (1.0 - dim*level*smoothstep(0.0,feather,edge)), c.a);\n}\n",
+    "exclude.glsl": "uniform float center_x;\nuniform float center_y;\nuniform float size_ratio;\nuniform float weight;\nuniform float dim;\nuniform float drawPhase;\n\nfloat strokeDist(vec2 p, float t) {\n    float along = clamp(dot(p+0.5, vec2(0.5)), 0.0, t);\n    return length(p + 0.5 - vec2(along));\n}\nvec4 effect(vec2 uv) {\n    float sizePx = min(resolution.x,resolution.y)*size_ratio;\n    vec2 p = (uv - vec2(center_x,center_y))*resolution / sizePx;\n    float k = smoothstep(0.0,0.20,drawPhase);\n    float d = strokeDist(p,smoothstep(0.08,0.58,drawPhase));\n    if (drawPhase > 0.50) {\n        d = min(d, strokeDist(vec2(-p.x,p.y),smoothstep(0.50,1.0,drawPhase)));\n    }\n    vec4 c = source(uv);\n    c.rgb *= 1.0 - dim*k*smoothstep(0.26,0.9,length(p));\n    float edge = d - weight*0.5;\n    float aa = 1.0/sizePx;\n    vec3 ink = mix(vec3(1.0,0.115,0.16),vec3(0.24,0.012,0.02),smoothstep(-aa,aa,edge));\n    float mask = k*(1.0-smoothstep(0.014-aa,0.014+aa,edge));\n    return vec4(mix(c.rgb,ink,mask),c.a);\n}\n",
+    "lantern.glsl": "uniform float center_x;\nuniform float center_y;\nuniform float radius;\nuniform float feather;\nuniform float dim;\nuniform float tighten;\nuniform float level;\nuniform float opening;\n\nvec4 effect(vec2 uv) {\n    vec2 p = (uv - vec2(center_x,center_y))*resolution;\n    float r = length(p)/min(resolution.x,resolution.y);\n    float inner = radius + tighten*opening;\n    float shade = smoothstep(inner, inner + feather, r);\n    vec4 c = source(uv);\n    return vec4(c.rgb * (1.0 - dim * level * shade), c.a);\n}\n",
+    "panel.glsl": "uniform float center_x;\nuniform float center_y;\nuniform float box_w;\nuniform float box_h;\nuniform float warm;\nuniform float weight;\nuniform float dim;\nuniform float level;\n\nvec4 effect(vec2 uv) {\n    float shorter = min(resolution.x,resolution.y);\n    vec2 p = abs(uv - vec2(center_x,center_y))*resolution;\n    vec2 d = (p - 0.5 * vec2(box_w,box_h)*resolution) / shorter;\n    float sdf = length(max(d, vec2(0.0))) + min(max(d.x,d.y),0.0);\n    float line = 1.0 - smoothstep(weight*0.5,weight*0.5+1.2/shorter,abs(sdf));\n    vec3 hue = mix(vec3(0.08,0.56,1.0),vec3(1.0,0.47,0.06),warm);\n    vec4 c = source(uv);\n    c.rgb *= 1.0 - dim*level*smoothstep(0.0,0.02,sdf);\n    vec3 rim = min(vec3(1.0),hue+0.31);\n    vec3 halo = c.rgb + hue*(0.76*exp(-abs(sdf)/(weight*2.3)));\n    return vec4(mix(c.rgb,min(vec3(1.0),mix(halo,rim,line)),level),c.a);\n}\n"
+  }
+}

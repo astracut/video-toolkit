@@ -1,0 +1,32 @@
+{
+  "project": "build/chat-bubbles.starcut.json",
+  "assets": "build/assets",
+  "export": "build/chat-bubbles.mp4",
+  "canvas": [1920, 1080, 60],
+  "motion_version": 5,
+  "world": "one",
+  "lens": {"layer_camera": true, "focal_mm": 50, "shutter": 180},
+  "shots": [
+    {
+      "id": "chat", "start": 0, "dur": "204f", "label": "Chat",
+      "intent": "a question, three dots for a third of a second, the answer, then the file it talks about; each message starts next to the one before it",
+      "message": "You ask, the file comes back.",
+      "rigs": {"thread": {"label": "thread", "pos": [0, 0]}},
+      "camera": [
+        {"t": 0, "cut": true},
+        {"t": 0, "floor": {"rate": "1.5%W/s", "dir": "in"}}
+      ],
+      "layers": [
+        {"id": "plate", "z": -1.5, "role": "ambient", "ui": {"type": "bg", "base": "#FAFAFA", "grid": {"shape": "lines", "step": 120, "line": 2, "color": "#F0F0F0", "fade": false}}},
+        {"id": "ask", "rig": "thread", "pos": [210, -300], "z": 0.02, "anchor": [0.5, 0.5], "role": "message", "ui": {"type": "card", "w": 1020, "h": 148, "radius": 52, "fill": "#171717", "theme": "light", "highlight": false, "items": [{"t": "text", "x": 52, "y": 74.0, "id": "t", "text": "Last month's invoices?", "size": 60, "font": "Inter Medium", "fill": "#FFFFFF", "anchor": "lm"}]}, "in": {"p": "rise", "t": "4f", "from": {"dy": 36, "scale": 0.94}}},
+        {"id": "dots", "rig": "thread", "pos": [-636, -110], "z": 0.02, "from": "44f", "until": "68f", "role": "support", "ui": {"type": "card", "w": 172, "h": 104, "radius": 52, "fill": "#E9E9E9", "highlight": false, "items": [{"t": "panel", "x": 40, "y": 42, "w": 20, "h": 20, "r": 10, "fill": "#8A8A8A"}, {"t": "panel", "x": 76, "y": 42, "w": 20, "h": 20, "r": 10, "fill": "#A5A5A5"}, {"t": "panel", "x": 112, "y": 42, "w": 20, "h": 20, "r": 10, "fill": "#BDBDBD"}]}, "in": {"p": "fade", "t": "44f", "fade": "6f"}, "out": {"p": "fade", "t": "62f", "dur": "6f"}},
+        {"id": "reply", "rig": "thread", "pos": [-240, -100], "z": 0.02, "anchor": [-0.5, 0.5], "role": "message", "ui": {"type": "card", "w": 960, "h": 148, "radius": 52, "fill": "#E9E9E9", "theme": "light", "highlight": false, "items": [{"t": "text", "x": 52, "y": 74.0, "id": "t", "text": "Here you go, 128 files.", "size": 60, "font": "Inter Medium", "fill": "#171717", "anchor": "lm"}]}, "in": {"p": "rise", "t": "64f", "from": {"dy": 36, "scale": 0.94}}},
+        {"id": "file", "rig": "thread", "pos": [-240, 170], "z": 0.02, "anchor": [-0.5, -0.5], "role": "message", "ui": {"type": "card", "w": 960, "h": 300, "radius": 32, "fill": "#FFFFFF", "theme": "light", "border": {"color": "#E6E6E6", "width": 2}, "shadow": {"y": 16, "blur": 44, "color": "#1717171F"}, "highlight": false, "items": [{"t": "icon", "x": 60, "y": 92, "name": "file", "size": 72, "color": "#FFFFFF", "bg": {"pad": 26, "fill": "#0068D6", "r": 26}}, {"t": "text", "x": 220, "y": 116, "id": "n", "text": "invoices-november.zip", "size": 50, "font": "Inter SemiBold", "fill": "#171717", "anchor": "lm"}, {"t": "text", "x": 220, "y": 184, "id": "m", "text": "2.4 MB, ready to download", "size": 34, "font": "Inter Medium", "fill": "#4D4D4D", "anchor": "lm"}]}, "in": {"p": "rise", "t": "80f", "from": {"dy": 48, "scale": 0.94}}}
+      ],
+      "sfx": [
+        {"t": "64f", "name": "pop", "vol": 0.3},
+        {"t": "80f", "name": "notify", "align": "onset", "vol": 0.15}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "project": "build/toast-notification.starcut.json",
+  "assets": "build/assets",
+  "export": "build/toast-notification.mp4",
+  "canvas": [1920, 1080, 60],
+  "motion_version": 5,
+  "world": "one",
+  "lens": {"layer_camera": true, "focal_mm": 50, "shutter": 180},
+  "shots": [
+    {
+      "id": "toast", "start": 0, "dur": "186f", "label": "Switch",
+      "intent": "a switch is off; the cursor arrives, rests, clicks; the knob slides on the click frame and the confirmation comes from the switch; the cursor leaves; rest",
+      "message": "One switch, and you hear about every payout.",
+      "rigs": {"panel": {"label": "setting", "pos": [0, 60]}},
+      "camera": [
+        {"t": 0, "cut": true},
+        {"t": 0, "floor": {"rate": "1.5%W/s", "dir": "in"}}
+      ],
+      "layers": [
+        {"id": "plate", "z": -1.5, "role": "ambient", "ui": {"type": "bg", "base": "#FAFAFA", "grid": {"shape": "lines", "step": 120, "line": 2, "color": "#F0F0F0", "fade": false}}},
+        {"id": "card", "rig": "panel", "pos": [0, 60], "role": "message", "ui": {"type": "card", "w": 1240, "h": 300, "radius": 32, "fill": "#FFFFFF", "theme": "light", "border": {"color": "#E6E6E6", "width": 2}, "shadow": {"y": 16, "blur": 44, "color": "#1717171F"}, "highlight": false, "items": [{"t": "panel", "x": 56, "y": 84, "id": "tile", "w": 132, "h": 132, "r": 36, "fill": "#EFEFEF"}, {"t": "icon", "x": 88, "y": 116, "id": "bell", "name": "bell", "size": 68, "color": "#171717", "stroke": 2.2}, {"t": "text", "x": 236, "y": 116, "id": "title", "text": "Payout alerts", "size": 58, "font": "Inter Bold", "fill": "#171717", "anchor": "lm"}, {"t": "text", "x": 236, "y": 188, "id": "sub", "text": "A note when money lands", "size": 36, "font": "Inter Medium", "fill": "#4D4D4D", "anchor": "lm"}]}, "in": {"p": "rise", "t": 0, "dur": "40f", "from": {"dy": 40, "opacity": 0.4}}},
+        {"id": "track", "rig": "panel", "pos": [460, 60], "z": 0.02, "role": "message", "ui": {"type": "pill", "w": 200, "h": 112, "fill": "#D4D4D4", "text": ""}, "in": {"p": "rise", "t": 0, "dur": "40f", "from": {"dy": 40, "opacity": 0.4}}},
+        {"id": "on", "rig": "panel", "pos": [460, 60], "z": 0.025, "role": "message", "ui": {"type": "pill", "w": 200, "h": 112, "fill": "#0068D6", "text": ""}, "in": {"p": "fade", "t": "90f", "fade": "10f"}},
+        {"id": "knob", "rig": "panel", "pos": [416, 60], "z": 0.03, "role": "message", "motif": true, "ui": {"type": "pill", "w": 92, "h": 92, "fill": "#FFFFFF", "text": ""}, "in": {"p": "rise", "t": 0, "dur": "40f", "from": {"dy": 40, "opacity": 0.4}}, "keys": [{"t": "90f", "dur": "14f", "to": {"dx": 88}, "ease": "enter"}]},
+        {"id": "toast", "pos": [300, -230], "z": 0.1, "role": "message", "ui": {"type": "card", "w": 760, "h": 160, "radius": 40, "fill": "#FFFFFF", "theme": "light", "border": {"color": "#E6E6E6", "width": 2}, "shadow": {"y": 16, "blur": 44, "color": "#1717171F"}, "highlight": false, "items": [{"t": "panel", "x": 40, "y": 40, "w": 80, "h": 80, "r": 40, "fill": "#0068D6"}, {"t": "icon", "x": 58, "y": 58, "name": "check", "size": 44, "color": "#FFFFFF", "stroke": 3}, {"t": "text", "x": 152, "y": 58, "id": "t", "text": "Alerts are on", "size": 44, "font": "Inter Bold", "fill": "#171717", "anchor": "lm"}, {"t": "text", "x": 152, "y": 110, "id": "s", "text": "First one: Maya Chen, $2,480", "size": 32, "font": "Inter Medium", "fill": "#4D4D4D", "anchor": "lm"}]}, "in": {"p": "rise", "t": "92f", "dur": "44f", "from": {"dy": 70, "scale": 0.95}}},
+        {"id": "cursor", "pos": [452, 92], "z": 0.12, "from": "28f", "until": "128f", "ui": {"type": "cursor", "size": 72, "style": "hand"}, "in": {"p": "fade", "from": {"dx": 380, "dy": 330}, "t": "28f", "dur": "50f"}, "press": {"t": "86f"}, "out": {"p": "fade", "to": {"dx": 260, "dy": 220}, "t": "98f", "dur": "28f", "fade": "14f"}}
+      ],
+      "sfx": [
+        {"t": "90f", "name": "click", "vol": 0.45},
+        {"t": "94f", "name": "gui", "align": "onset", "vol": 0.2}
+      ]
+    }
+  ]
+}

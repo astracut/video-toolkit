@@ -1,0 +1,5 @@
+manifest.json text eol=lf
+*.rhai text eol=lf
+*.acmod binary
+*.png binary
+*.webp binary

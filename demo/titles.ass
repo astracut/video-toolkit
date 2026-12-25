@@ -1,0 +1,29 @@
+[Script Info]
+Title: 창밖엔 한 마리?
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+YCbCr Matrix: TV.709
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Pretendard,70,&H00F5F7F8,&H00FFFFFF,&H00130F0D,&H8F080706,-1,0,0,0,100,100,0,0,1,3,2,5,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:01.80,Main,,0,0,0,,{\an3\pos(1812,779)\fs82\b800\1c&HF1F6FA&\bord1.5\shad3\fad(70,30)}창밖엔
+Dialogue: 1,0:00:00.03,0:00:01.80,Main,,0,0,0,,{\an3\pos(1816,934)\fs177\b800\1c&HF1F6FA&\b900\bord2\shad4\fad(70,30)}한 마리{\1c&H65B7FF&}?
+Dialogue: 0,0:00:01.80,0:00:03.90,Main,,0,0,0,,{\an7\pos(72,64)\bord0\shad0\p1\1c&H141010&\1a&H28&\fad(40,65)}m 0 0 l 347 0 347 70 0 70
+Dialogue: 1,0:00:01.80,0:00:03.90,Main,,0,0,0,,{\an4\pos(95,98)\fs45\b800\1c&HF1F6FA&\shad0\bord0\fad(40,65)}8초 전   ·   아티피스
+Dialogue: 1,0:00:02.66,0:00:05.40,Main,,0,0,0,,{\an2\pos(960,992)\fs83\b800\bord4\shad2\fad(24,40)}운전석으로 뛰어들었다.
+Dialogue: 1,0:00:05.80,0:00:07.26,Main,,0,0,0,,{\an2\pos(960,992)\fs83\b800\bord4\shad2\fad(24,40)}이빨이 창문을 스쳤다.
+Dialogue: 0,0:00:07.30,0:00:10.06,Main,,0,0,0,,{\an7\pos(72,64)\bord0\shad0\p1\1c&H141010&\1a&H28&\fad(40,50)}m 0 0 l 411 0 411 70 0 70
+Dialogue: 1,0:00:07.30,0:00:10.06,Main,,0,0,0,,{\an4\pos(95,98)\fs45\b800\1c&HF1F6FA&\shad0\bord0\fad(40,50)}차량 외부   ·   리플레이
+Dialogue: 0,0:00:08.53,0:00:10.06,Main,,0,0,0,,{\an7\pos(167,318)\bord0\shad0\p1\1c&HD0E7FE&\fad(60,30)}m 0 -2 l 176 59 176 63 0 2
+Dialogue: 0,0:00:08.53,0:00:10.06,Main,,0,0,0,,{\an7\pos(144,295)\bord0\shad0\p1\1c&H79CCFF&\fad(60,30)}m 23 0 b 36 0 46 10 46 23 b 46 36 36 46 23 46 b 10 46 0 36 0 23 b 0 10 10 0 23 0
+Dialogue: 1,0:00:08.53,0:00:10.06,Main,,0,0,0,,{\an5\pos(167,317)\fs39\b800\c&H1F1B18&\bord0\shad0\fad(60,30)}1
+Dialogue: 0,0:00:08.80,0:00:10.06,Main,,0,0,0,,{\an7\pos(135,724)\bord0\shad0\p1\1c&HD0E7FE&\fad(60,30)}m 0 -2 l 156 -65 156 -61 0 2
+Dialogue: 0,0:00:08.80,0:00:10.06,Main,,0,0,0,,{\an7\pos(112,701)\bord0\shad0\p1\1c&H79CCFF&\fad(60,30)}m 23 0 b 36 0 46 10 46 23 b 46 36 36 46 23 46 b 10 46 0 36 0 23 b 0 10 10 0 23 0
+Dialogue: 1,0:00:08.80,0:00:10.06,Main,,0,0,0,,{\an5\pos(135,723)\fs39\b800\c&H1F1B18&\bord0\shad0\fad(60,30)}2
+Dialogue: 1,0:00:08.86,0:00:10.06,Main,,0,0,0,,{\an6\pos(1817,676)\fs137\b800\1c&H65B7FF&\bord2\shad4\fad(40,50)}두{\1c&HF1F6FA&} 마리였다.
+Dialogue: 1,0:00:13.66,0:00:14.93,Main,,0,0,0,,{\an2\pos(960,910)\fs66\b800\1c&HF1F6FA&\bord4\shad1\fad(25,90)}생명 유지 장치 정지

@@ -1,0 +1,256 @@
+{
+  "weight": "equal videos within a profile, then equal weight across five profiles, exclude missing values",
+  "videos": 188,
+  "metrics": {
+    "mix_lufs": {
+      "mean": -14.2564,
+      "by_profile": {
+        "calm": {
+          "videos": 12,
+          "mean": -15.3667
+        },
+        "general": {
+          "videos": 116,
+          "mean": -13.7534
+        },
+        "challenge": {
+          "videos": 7,
+          "mean": -17.1857
+        },
+        "experiment": {
+          "videos": 34,
+          "mean": -9.3971
+        },
+        "survival": {
+          "videos": 19,
+          "mean": -15.5789
+        }
+      }
+    },
+    "true_peak_dbtp": {
+      "mean": 2.1738,
+      "by_profile": {
+        "calm": {
+          "videos": 12,
+          "mean": 1.85
+        },
+        "general": {
+          "videos": 116,
+          "mean": 2.1224
+        },
+        "challenge": {
+          "videos": 7,
+          "mean": 2.3
+        },
+        "experiment": {
+          "videos": 34,
+          "mean": 2.6441
+        },
+        "survival": {
+          "videos": 19,
+          "mean": 1.9526
+        }
+      }
+    },
+    "lra_lu": {
+      "mean": 7.7604,
+      "by_profile": {
+        "calm": {
+          "videos": 12,
+          "mean": 11.1333
+        },
+        "general": {
+          "videos": 116,
+          "mean": 8.794
+        },
+        "challenge": {
+          "videos": 7,
+          "mean": 9.2429
+        },
+        "experiment": {
+          "videos": 34,
+          "mean": 2.3265
+        },
+        "survival": {
+          "videos": 19,
+          "mean": 7.3053
+        }
+      }
+    },
+    "voice_est_dbfs": {
+      "mean": -18.8009,
+      "by_profile": {
+        "calm": {
+          "videos": 12,
+          "mean": -20.3075
+        },
+        "general": {
+          "videos": 116,
+          "mean": -18.4306
+        },
+        "challenge": {
+          "videos": 7,
+          "mean": -22.1419
+        },
+        "experiment": {
+          "videos": 34,
+          "mean": -12.8121
+        },
+        "survival": {
+          "videos": 19,
+          "mean": -20.3124
+        }
+      }
+    },
+    "music_est_dbfs": {
+      "mean": -29.6681,
+      "by_profile": {
+        "calm": {
+          "videos": 12,
+          "mean": -32.1706
+        },
+        "general": {
+          "videos": 116,
+          "mean": -34.7251
+        },
+        "challenge": {
+          "videos": 7,
+          "mean": -32.5158
+        },
+        "experiment": {
+          "videos": 34,
+          "mean": -22.0531
+        },
+        "survival": {
+          "videos": 19,
+          "mean": -26.8761
+        }
+      }
+    },
+    "under_voice_dbfs": {
+      "mean": -30.2992,
+      "by_profile": {
+        "calm": {
+          "videos": 12,
+          "mean": -32.2974
+        },
+        "general": {
+          "videos": 116,
+          "mean": -34.7169
+        },
+        "challenge": {
+          "videos": 7,
+          "mean": -32.9288
+        },
+        "experiment": {
+          "videos": 34,
+          "mean": -22.3118
+        },
+        "survival": {
+          "videos": 19,
+          "mean": -29.2411
+        }
+      }
+    },
+    "without_voice_dbfs": {
+      "mean": -28.4306,
+      "by_profile": {
+        "calm": {
+          "videos": 12,
+          "mean": -31.9888
+        },
+        "general": {
+          "videos": 60,
+          "mean": -34.8894
+        },
+        "challenge": {
+          "videos": 5,
+          "mean": -29.3547
+        },
+        "experiment": {
+          "videos": 12,
+          "mean": -21.6673
+        },
+        "survival": {
+          "videos": 19,
+          "mean": -24.2528
+        }
+      }
+    },
+    "voice_gap_db": {
+      "mean": 10.3318,
+      "by_profile": {
+        "calm": {
+          "videos": 12,
+          "mean": 10.6718
+        },
+        "general": {
+          "videos": 116,
+          "mean": 14.0584
+        },
+        "challenge": {
+          "videos": 7,
+          "mean": 9.7166
+        },
+        "experiment": {
+          "videos": 34,
+          "mean": 8.9312
+        },
+        "survival": {
+          "videos": 19,
+          "mean": 8.2811
+        }
+      }
+    },
+    "reference_dbfs": {
+      "mean": -27.0825,
+      "by_profile": {
+        "calm": {
+          "videos": 3,
+          "mean": -30.1055
+        },
+        "general": {
+          "videos": 17,
+          "mean": -37.2133
+        },
+        "challenge": {
+          "videos": 6,
+          "mean": -27.2225
+        },
+        "experiment": {
+          "videos": 2,
+          "mean": -14.6597
+        },
+        "survival": {
+          "videos": 3,
+          "mean": -26.2114
+        }
+      }
+    },
+    "event_mix_dbfs": {
+      "mean": -29.48,
+      "by_profile": {
+        "calm": {
+          "videos": 3,
+          "mean": -49.8927
+        },
+        "general": {
+          "videos": 19,
+          "mean": -36.7083
+        },
+        "challenge": {
+          "videos": 3,
+          "mean": -25.24
+        },
+        "experiment": {
+          "videos": 7,
+          "mean": -12.877
+        },
+        "survival": {
+          "videos": 4,
+          "mean": -22.6822
+        }
+      }
+    }
+  }
+}

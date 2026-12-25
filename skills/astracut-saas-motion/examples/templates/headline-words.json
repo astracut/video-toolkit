@@ -1,0 +1,27 @@
+{
+  "project": "build/headline-words.starcut.json",
+  "assets": "build/assets",
+  "export": "build/headline-words.mp4",
+  "canvas": [1920, 1080, 60],
+  "motion_version": 5,
+  "world": "one",
+  "lens": {"layer_camera": true, "focal_mm": 50, "shutter": 180},
+  "shots": [
+    {
+      "id": "headline", "start": 0, "dur": "132f", "label": "Headline",
+      "intent": "one sentence builds word by word, the second half is what matters (ink against grey), then it rests until the cut",
+      "message": "Payouts close themselves.",
+      "camera": [
+        {"t": 0, "cut": true},
+        {"t": 0, "floor": {"rate": "1.5%W/s", "dir": "in"}}
+      ],
+      "layers": [
+        {"id": "plate", "z": -1.5, "role": "ambient", "ui": {"type": "bg", "base": "#FAFAFA", "grid": {"shape": "lines", "step": 120, "line": 2, "color": "#F0F0F0", "fade": false}}},
+        {"id": "line", "kind": "text", "text": "Payouts close themselves.", "font": "Inter SemiBold", "size": 150, "color": "#171717", "pos": [0, 0], "role": "message", "read": true, "word_color": {"0": "#6F6F6F"}, "spacing": -0.4, "collapse": false, "in": {"t": "6f"}}
+      ],
+      "sfx": [
+        {"t": "24f", "name": "airy", "vol": 0.2}
+      ]
+    }
+  ]
+}

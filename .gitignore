@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+target/
+/.local-sfx/
+/sfxdir/local/
+*.part
+*.tmp
+# Game captures, source sessions and private analysis caches stay on the editing machine.
+*.mkv
+*.mp4
+*.mov
+*.webm
+*.lcr
+*.lcreplay
+*.info.json
+# Machine-local pointer written by the install step (README).
+skills/astracut-sfx/sfxdir.path

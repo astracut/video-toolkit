@@ -1,0 +1,29 @@
+{
+  "project": "build/list-rows.starcut.json",
+  "assets": "build/assets",
+  "export": "build/list-rows.mp4",
+  "canvas": [1920, 1080, 60],
+  "motion_version": 5,
+  "world": "one",
+  "lens": {"layer_camera": true, "focal_mm": 50, "shutter": 180},
+  "shots": [
+    {
+      "id": "list", "start": 0, "dur": "200f", "label": "Payout list",
+      "intent": "the card arrives, the heading and the four rows build top to bottom (step 5f), a rest, then the states resolve in the same order; still for a second",
+      "message": "Every payout is where you expect it.",
+      "rigs": {"list": {"label": "list", "pos": [0, 0]}},
+      "camera": [
+        {"t": 0, "cut": true},
+        {"t": 0, "floor": {"rate": "1.5%W/s", "dir": "in"}}
+      ],
+      "layers": [
+        {"id": "plate", "z": -1.5, "role": "ambient", "ui": {"type": "bg", "base": "#FAFAFA", "grid": {"shape": "lines", "step": 120, "line": 2, "color": "#F0F0F0", "fade": false}}},
+        {"id": "card", "rig": "list", "pos": [0, 0], "size": 1.05, "role": "message", "ui": {"type": "card", "w": 1440, "h": 748, "radius": 32, "fill": "#FFFFFF", "theme": "light", "border": {"color": "#E6E6E6", "width": 2}, "shadow": {"y": 16, "blur": 44, "color": "#1717171F"}, "highlight": false, "items": [{"t": "text", "x": 48, "y": 40, "id": "title", "text": "Payouts", "size": 46, "font": "Inter Bold", "fill": "#171717"}, {"t": "text", "x": 1392, "y": 66, "id": "sum", "text": "$4,159 today", "size": 34, "font": "Inter Medium", "fill": "#4D4D4D", "anchor": "rm"}, {"t": "panel", "x": 32, "y": 136, "id": "row0", "w": 1376, "h": 132, "r": 22, "fill": "#F5F5F5", "explode": "item", "items": [{"t": "avatar", "x": 24, "y": 24, "id": "av0", "d": 84, "art": 5}, {"t": "text", "x": 132, "y": 32, "id": "name0", "text": "Maya Chen", "size": 38, "font": "Inter SemiBold", "fill": "#171717"}, {"t": "text", "x": 132, "y": 82, "id": "meta0", "text": "Invoice 1042", "size": 26, "font": "Inter Medium", "fill": "#6F6F6F"}, {"t": "text", "x": 1344, "y": 66, "id": "amt0", "text": "+$2,480", "size": 42, "font": "Inter Bold", "fill": "#171717", "anchor": "rm"}]}, {"t": "badge", "x": 880, "y": 182, "id": "st0", "text": "Paid", "color": "good", "h": 40}, {"t": "panel", "x": 32, "y": 284, "id": "row1", "w": 1376, "h": 132, "r": 22, "fill": "#F5F5F5", "explode": "item", "items": [{"t": "avatar", "x": 24, "y": 24, "id": "av1", "d": 84, "art": 11}, {"t": "text", "x": 132, "y": 32, "id": "name1", "text": "Leo Park", "size": 38, "font": "Inter SemiBold", "fill": "#171717"}, {"t": "text", "x": 132, "y": 82, "id": "meta1", "text": "Subscription", "size": 26, "font": "Inter Medium", "fill": "#6F6F6F"}, {"t": "text", "x": 1344, "y": 66, "id": "amt1", "text": "+$129", "size": 42, "font": "Inter Bold", "fill": "#171717", "anchor": "rm"}]}, {"t": "badge", "x": 880, "y": 330, "id": "st1", "text": "Paid", "color": "good", "h": 40}, {"t": "panel", "x": 32, "y": 432, "id": "row2", "w": 1376, "h": 132, "r": 22, "fill": "#F5F5F5", "explode": "item", "items": [{"t": "avatar", "x": 24, "y": 24, "id": "av2", "d": 84, "art": 17}, {"t": "text", "x": 132, "y": 32, "id": "name2", "text": "Ava Ross", "size": 38, "font": "Inter SemiBold", "fill": "#171717"}, {"t": "text", "x": 132, "y": 82, "id": "meta2", "text": "Invoice 1041", "size": 26, "font": "Inter Medium", "fill": "#6F6F6F"}, {"t": "text", "x": 1344, "y": 66, "id": "amt2", "text": "+$640", "size": 42, "font": "Inter Bold", "fill": "#171717", "anchor": "rm"}]}, {"t": "badge", "x": 880, "y": 478, "id": "st2", "text": "Paid", "color": "good", "h": 40}, {"t": "panel", "x": 32, "y": 580, "id": "row3", "w": 1376, "h": 132, "r": 22, "fill": "#F5F5F5", "explode": "item", "items": [{"t": "avatar", "x": 24, "y": 24, "id": "av3", "d": 84, "art": 23}, {"t": "text", "x": 132, "y": 32, "id": "name3", "text": "Noah Kim", "size": 38, "font": "Inter SemiBold", "fill": "#171717"}, {"t": "text", "x": 132, "y": 82, "id": "meta3", "text": "Invoice 1040", "size": 26, "font": "Inter Medium", "fill": "#6F6F6F"}, {"t": "text", "x": 1344, "y": 66, "id": "amt3", "text": "+$910", "size": 42, "font": "Inter Bold", "fill": "#171717", "anchor": "rm"}]}, {"t": "badge", "x": 880, "y": 626, "id": "st3", "text": "Sent", "color": "#6F6F6F", "h": 40}]}, "explode": "deep", "assemble": {"lanes": [{"id": "head", "groups": ["title", "sum"]}, {"id": "rows", "groups": ["row0", "row1", "row2", "row3"], "start": "8f", "steps": [5]}, {"id": "states", "groups": ["st0", "st1", "st2", "st3"], "steps": [5]}]}}
+      ],
+      "sfx": [
+        {"t": "20f", "name": "airy", "vol": 0.18},
+        {"t": "78f", "name": "pop", "vol": 0.3}
+      ]
+    }
+  ]
+}

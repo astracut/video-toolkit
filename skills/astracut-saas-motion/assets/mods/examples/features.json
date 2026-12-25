@@ -1,0 +1,156 @@
+{
+ "studio.astracut.light/canvas": {
+  "place": "shot or plan mods, under",
+  "example": "light.json",
+  "shots": [
+   "canvas"
+  ],
+  "ms_1080": 0.4,
+  "ms_2160": 1.2,
+  "note": "Keep some grain: without it a dark gradient bands after encoding."
+ },
+ "studio.astracut.light/silk": {
+  "place": "mods under as a backdrop; mods across a cut as a wipe",
+  "example": "light.json",
+  "shots": [
+   "silk-a",
+   "silk-b",
+   "silk"
+  ],
+  "ms_1080": 0.2,
+  "ms_2160": 0.1,
+  "note": "Wipe: key travel 0 to 1 with 0.5 on the cut, width 2 or more. variation picks the cloth: look at the frame after the cut."
+ },
+ "studio.astracut.light/edge": {
+  "place": "mods with follow; rig mods for a tilted card",
+  "example": "light.json",
+  "shots": [
+   "edge"
+  ],
+  "ms_1080": 0.4,
+  "ms_2160": 0.5,
+  "note": "position counts laps: 0 top middle, clockwise."
+ },
+ "studio.astracut.light/rim": {
+  "place": "mods with follow; rig mods for a tilted card",
+  "example": "light.json",
+  "shots": [
+   "rim"
+  ],
+  "ms_1080": 0.1,
+  "ms_2160": 0.6,
+  "note": "Leave uneven above 0.3: an even glow all round looks generated."
+ },
+ "studio.astracut.light/sheen": {
+  "place": "vfx of a title or card; mods for the whole picture",
+  "example": "light.json",
+  "shots": [
+   "sheen"
+  ],
+  "ms_1080": 0.5,
+  "ms_2160": 1.7,
+  "note": "One pass, position 0 to 1. In vfx the light stays inside the letters."
+ },
+ "studio.astracut.light/finish": {
+  "place": "plan mods with after_look",
+  "example": "light.json",
+  "shots": [
+   "finish"
+  ],
+  "ms_1080": 0.2,
+  "ms_2160": 1.1,
+  "note": "Once per film. Fewer blur samples in the preview."
+ },
+ "studio.astracut.material/dither": {
+  "place": "vfx (dissolve) or mods (one-bit)",
+  "example": "material.json",
+  "shots": [
+   "dither",
+   "dither-picture"
+  ],
+  "ms_1080": 0.1,
+  "ms_2160": 2.8,
+  "note": "Dots are whole pixels. A half-size preview draws them coarser: judge at full size."
+ },
+ "studio.astracut.material/halftone": {
+  "place": "mods or vfx",
+  "example": "material.json",
+  "shots": [
+   "halftone"
+  ],
+  "ms_1080": 0.4,
+  "ms_2160": 1.4,
+  "note": "Small type gets lost: keep letters at least 3 cells high."
+ },
+ "studio.astracut.material/pixels": {
+  "place": "mods or vfx",
+  "example": "material.json",
+  "shots": [
+   "pixels"
+  ],
+  "ms_1080": 0.5,
+  "ms_2160": 1.2,
+  "note": "Steps by design: any amount above 0 shows the first block size."
+ },
+ "studio.astracut.material/ripple": {
+  "place": "mods",
+  "example": "material.json",
+  "shots": [
+   "ripple"
+  ],
+  "ms_1080": 0.5,
+  "ms_2160": 1.0,
+  "note": "travel 0 and 1 are still water. push x 6.28 x crests / wide stays under 0.6, or the picture folds."
+ },
+ "studio.astracut.material/glass": {
+  "place": "mods",
+  "example": "material.json",
+  "shots": [
+   "glass"
+  ],
+  "ms_1080": 0.5,
+  "ms_2160": 0.1,
+  "note": "push above 0.4 of bevel folds the picture over itself."
+ },
+ "studio.astracut.material/warp": {
+  "place": "vfx of a title, or mods",
+  "example": "material.json",
+  "shots": [
+   "warp"
+  ],
+  "ms_1080": 0.3,
+  "ms_2160": 0.8,
+  "note": "Key amount 1 to 0: the type lands exactly on its rest state."
+ },
+ "studio.astracut.material/screen": {
+  "place": "plan or shot mods",
+  "example": "material.json",
+  "shots": [
+   "screen"
+  ],
+  "ms_1080": 0.2,
+  "ms_2160": 0.9,
+  "note": "The mesh shows only in the focus band. Judge at full size."
+ },
+ "studio.astracut.material/slit": {
+  "place": "vfx of a title or card",
+  "example": "material.json",
+  "shots": [
+   "slit"
+  ],
+  "ms_1080": 0.4,
+  "ms_2160": 0.7,
+  "note": "Start the target box above the letters and end it where the streaks end."
+ },
+ "studio.astracut.line/wave": {
+  "place": "mods",
+  "example": "line.json",
+  "shots": [
+   "motif",
+   "draw"
+  ],
+  "ms_1080": 0.3,
+  "ms_2160": 0.8,
+  "note": "All shapes are heights on one line: key them to morph. end_size is the dot that draws."
+ }
+}

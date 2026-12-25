@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "runtime": "rhai",
+  "version": "1.0.0",
+  "api": "^0.1",
+  "abi": 1,
+  "id": "astracut.atmosphere",
+  "name": "시간과 분위기",
+  "description": "회상, 화면 암전, 비디오테이프, 색띠와 한 번의 빛으로 사건의 경계를 만듭니다.",
+  "features": [
+    {
+      "id": "recall",
+      "kind": "effect",
+      "name": "회상에서 현재로",
+      "description": "회색조를 유지하다가 현재 시점에 맞춰 원래 색을 돌려줍니다.",
+      "category": "시간과 분위기",
+      "default_duration": 3.1,
+      "params": [
+        {
+          "id": "mono",
+          "name": "색 빼기",
+          "type": "float",
+          "default": 1.0,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "hold",
+          "name": "회상 유지 구간",
+          "type": "float",
+          "default": 0.74,
+          "min": 0,
+          "max": 0.98,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "restore",
+          "name": "색 복귀 구간",
+          "type": "float",
+          "default": 0.12,
+          "min": 0.01,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "recall.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackout",
+      "kind": "effect",
+      "name": "소리를 남긴 암전",
+      "description": "영상만 검게 가립니다. 한 프레임에도 적용되며 대사와 현장음은 그대로 둡니다.",
+      "category": "시간과 분위기",
+      "default_duration": 1.5,
+      "params": [
+        {
+          "id": "dim",
+          "name": "주변 감광",
+          "type": "float",
+          "default": 1.0,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "fade",
+          "name": "양쪽 페이드 구간",
+          "type": "float",
+          "default": 0.0,
+          "min": 0,
+          "max": 0.45,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "blackout.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tape",
+      "kind": "effect",
+      "name": "기록 영상",
+      "description": "흑백, 수평으로 밀리는 띠, 주사선과 입자를 조절합니다. 날짜는 별도 텍스트로 둡니다.",
+      "category": "시간과 분위기",
+      "default_duration": 2.9,
+      "params": [
+        {
+          "id": "tear",
+          "name": "수평 밀림",
+          "type": "float",
+          "default": 0.027,
+          "min": 0,
+          "max": 0.15,
+          "step": 0.001,
+          "unit": "percent"
+        },
+        {
+          "id": "grain",
+          "name": "입자",
+          "type": "float",
+          "default": 0.14,
+          "min": 0,
+          "max": 0.55,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "scan",
+          "name": "주사선",
+          "type": "float",
+          "default": 0.16,
+          "min": 0,
+          "max": 0.6,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "mono",
+          "name": "색 빼기",
+          "type": "float",
+          "default": 1.0,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "tape.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bars",
+      "kind": "effect",
+      "name": "가로 색띠 전환",
+      "description": "수평 색띠와 어긋난 가는 줄을 배경에 입힙니다. 또렷하게 남길 글자와 인물은 위에 둡니다.",
+      "category": "시간과 분위기",
+      "default_duration": 0.55,
+      "params": [
+        {
+          "id": "amount",
+          "name": "색띠 비중",
+          "type": "float",
+          "default": 0.83,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "jitter",
+          "name": "어긋남",
+          "type": "float",
+          "default": 0.34,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "bars.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "burst",
+      "kind": "effect",
+      "name": "한 번의 섬광",
+      "description": "접촉 프레임에 한 번만 빛을 넣고 빠르게 줄입니다.",
+      "category": "시간과 분위기",
+      "default_duration": 0.24,
+      "params": [
+        {
+          "id": "center_x",
+          "name": "중심 가로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "center_y",
+          "name": "중심 세로",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "amount",
+          "name": "빛의 세기",
+          "type": "float",
+          "default": 0.64,
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "unit": "percent"
+        },
+        {
+          "id": "radius",
+          "name": "빛의 범위",
+          "type": "float",
+          "default": 0.68,
+          "min": 0.04,
+          "max": 2,
+          "step": 0.005,
+          "unit": "percent"
+        }
+      ],
+      "render": {
+        "passes": [
+          {
+            "id": "main",
+            "type": "shader",
+            "shader": "burst.glsl",
+            "inputs": [
+              {
+                "name": "source",
+                "source": "source"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "shaders": {
+    "recall.glsl": "uniform float desaturate;\n\nvec4 effect(vec2 uv) {\n    vec4 c = source(uv);\n    float y = dot(c.rgb, vec3(0.2126,0.7152,0.0722));\n    return vec4(mix(c.rgb,vec3(y),desaturate),c.a);\n}\n",
+    "blackout.glsl": "uniform float cover;\n\nvec4 effect(vec2 uv) {\n    vec4 c = source(uv);\n    return mix(c,vec4(0.0,0.0,0.0,1.0),cover);\n}\n",
+    "tape.glsl": "uniform float tear;\nuniform float grain;\nuniform float scan;\nuniform float mono;\nuniform float tick;\nuniform float phase;\n\nfloat noiseAt(vec2 p) {\n    vec3 q = fract(vec3(p.xyx)*vec3(0.1031,0.1030,0.0973));\n    q += dot(q, q.yzx + 33.33);\n    return fract((q.x + q.y) * q.z);\n}\nvec4 effect(vec2 uv) {\n    float band = fract(uv.y - phase + 0.5) - 0.5;\n    float tapeEdge = exp(-abs(band)*74.0);\n    float line = floor(uv.y*300.0);\n    float drift = noiseAt(vec2(floor(line/4.0),tick)) - 0.5;\n    float slip = tear * ((0.85+drift)*tapeEdge + 0.12*drift);\n    vec4 c = source(vec2(clamp(uv.x+slip,0.001,0.999),uv.y));\n    float y = dot(c.rgb,vec3(0.299,0.587,0.114));\n    vec3 ink = mix(c.rgb,vec3(y),mono);\n    float speck = noiseAt(floor(uv*resolution) + vec2(tick,0.0))-0.5;\n    float stripes = 0.5+0.5*cos(uv.y*min(1500.0,resolution.y*2.4));\n    vec3 col = ink*(1.0-stripes*scan) + grain*(speck + tapeEdge*(speck+0.65));\n    return vec4(clamp(col,0.0,1.0),c.a);\n}\n",
+    "bars.glsl": "uniform float amount;\nuniform float jitter;\nuniform float tick;\n\nvec3 stripe(float i) {\n    if (i < 1.0) return vec3(0.93,0.92,0.88);\n    if (i < 2.0) return vec3(1.0,0.8,0.12);\n    if (i < 3.0) return vec3(0.0,0.84,0.87);\n    if (i < 4.0) return vec3(0.22,0.76,0.28);\n    if (i < 5.0) return vec3(0.91,0.16,0.55);\n    if (i < 6.0) return vec3(0.91,0.1,0.12);\n    return vec3(0.12,0.22,0.78);\n}\nvec4 effect(vec2 uv) {\n    float row = floor(uv.y*96.0);\n    float hash = fract((row + 1.7)*(tick + 0.313)*0.813);\n    float jump = step(0.80,hash)*jitter;\n    float slot = floor(fract(uv.y+(hash-0.85)*jump)*7.0);\n    vec4 c = source(vec2(clamp(uv.x + amount*jump*(hash-0.86),0.0,1.0),uv.y));\n    vec3 bars = stripe(slot)*(0.95+0.05*cos(uv.y*resolution.y*2.0));\n    return vec4(mix(c.rgb,bars,amount),c.a);\n}\n",
+    "burst.glsl": "uniform float center_x;\nuniform float center_y;\nuniform float amount;\nuniform float radius;\nuniform float level;\n\nvec4 effect(vec2 uv) {\n    float r = length((uv-vec2(center_x,center_y))*resolution)/min(resolution.x,resolution.y);\n    float glow = 1.0 - smoothstep(0.0,radius,r);\n    vec4 c = source(uv);\n    return vec4(mix(c.rgb,vec3(1.0),glow*amount*level),c.a);\n}\n"
+  }
+}
