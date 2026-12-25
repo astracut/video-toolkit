@@ -1,6 +1,6 @@
 # AstraCut Video Toolkit
 
-SaaS·앱 UI 모션그래픽, 게임 플레이, 세로 쇼츠를 AstraCut으로 제작할 때 쓸 Codex 스킬과 효과 모드, 편집 사례를 모았다. 진행 중인 프로젝트에서 컷·자막·효과를 수정하고, 새로 촬영할 앵글을 고르고, 대사와 음악을 출력본에서 확인할 수 있다.
+SaaS·앱 UI 모션그래픽, 게임 플레이, 세로 쇼츠를 AstraCut으로 제작할 때 쓸 Codex 스킬과 효과 모드, 편집 분석을 모았다. 진행 중인 프로젝트에서 컷·자막·효과를 수정하고, 새로 촬영할 앵글을 고르고, 대사와 음악을 출력본에서 확인할 수 있다.
 
 ## 제작 도구
 
@@ -30,12 +30,6 @@ Copy-Item -Recurse -Force -Path 'skills/astracut-saas-motion', 'skills/astracut-
 ```
 
 새 대화에서 `$astracut-saas-motion 우리 앱 대시보드를 소개하는 12초 티저를 만들어 줘`처럼 요청한다. AstraCut에서 **파일 → MCP 연결 열기**로 연결하거나, 스킬이 `--mcp-editor`로 에디터를 띄운다. Python 3.9 이상, Pillow, numpy, FFmpeg가 필요하다.
-
-## 편집 예제
-
-- **〈발밑에 지뢰가 계속 생깁니다〉** Lethal Company에서 지뢰가 세 번 터지는 실제 테이크를 LC Replay로 촬영했다. 발밑 근접, 탈출 경로 와이드, 함선 안쪽 시점을 잇는 30초 쇼츠다. [구간별 대본, 효과와 베지어 곡선](demo/mine-escape/README.md)
-- **〈안전 발판의 정체〉** Minecraft에서 새로 만든 발판 함정을 Flashback으로 기록했다. 플레이어 눈높이에서 놓친 바닥의 움직임을 같은 테이크의 관전 카메라에서 보여 준다. AstraCut으로 12.70초 세로 쇼츠를 편집했다. [촬영·편집과 재현 자료](demo/pressure-plate/README.md)
-- **〈창밖엔 한 마리?〉** 실제 Lethal Company 플레이와 LC Replay 외부 시점을 같은 사건에 맞춘 15초 단편이다. 운전석에서 이빨이 스친 뒤 외부 컷에서 두 개체의 위치를 보여 준다. [샷리스트와 재현 자료](demo/README.md)
 
 ## 장면에 맞는 편집법
 
