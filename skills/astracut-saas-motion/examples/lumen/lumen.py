@@ -3,6 +3,7 @@ python -X utf8 lumen.py NAME [x] --root WORK      x also exports. DRAFT=0.5 = ha
 import math, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
 from film import *
+OUT, HERO, TRUCK, PAN, SOFT = [.1, .9, .2, 1], [.5, 0, 0, 1], [.7, 0, .1, 1], [.3, 0, .05, 1], [.4, 0, .2, 1]   # what this film was timed with; a new film takes film.py's (gentler) and longer moves
 from PIL import Image, ImageDraw, ImageFont
 M, V = "studio.astracut.motif/", "lumen.film.voice/"
 NIGHT, ROOM, DEEP, FOG, PALE, LIGHT, RED, PINK = "#1C0D10", "#0E0608", "#4C2327", "#A6747B", "#F3E5DE", "#F3D5D4", "#EA3F30", "#FBC0E7"   # measured on references with palette.py

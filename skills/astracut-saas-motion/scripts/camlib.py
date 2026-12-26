@@ -71,9 +71,9 @@ LIB = {
                       [0.402, 0.506, 0.464, 0.648], 0.0, "the per-shot floor (decelerating drift)"),
     # motion_version 5 (never in the "auto" menus of 3 / 4): tails >= .25 for mid moves, and the two halves of a join that
     # is cut at its fastest frame
-    "pan":         _e("mid", "FRONT", [0.3, 0.0, 0.05, 1.0], (45, 80), (45, 80), None, None, None,
+    "pan":         _e("mid", "S-MID", [0.36, 0.0, 0.22, 1.0], (45, 80), (45, 80), None, None, None,
                       "pan to the next element, push, panel to card (motion_version 5 default)"),
-    "truck":       _e("mid", "S-MID", [0.7, 0.0, 0.1, 1.0], (55, 80), (55, 80), None, None, None,
+    "truck":       _e("mid", "S-MID", [0.42, 0.0, 0.2, 1.0], (55, 80), (55, 80), None, None, None,
                       "sideways travel of a quarter frame or more"),
     "speed-out":   _e("exit", "ACCEL", [0.8, 0.0, 1.0, 0.4], (10, 14), (10, 14), None, None, None,
                       "first half of a speed join: accelerates into the cut"),

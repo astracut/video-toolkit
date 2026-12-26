@@ -94,14 +94,14 @@ def sfx(name):
     return p, g
 
 # ---- easing -------------------------------------------------------------
-OUT   = [0.1, 0.9, 0.2, 1.0]      # arrives, long tail
-HERO  = [0.5, 0.0, 0.0, 1.0]      # leaves softly, settles long
-TRUCK = [0.7, 0.0, 0.1, 1.0]
-PAN   = [0.3, 0.0, 0.05, 1.0]
+OUT   = [0.25, 0.4, 0.25, 1.0]    # arrives already moving, long tail (18-36 f)
+HERO  = [0.35, 0.0, 0.2, 1.0]     # the main object from place to place (36-64 f)
+TRUCK = [0.42, 0.0, 0.2, 1.0]    # camera, far to the side (55-90 f)
+PAN   = [0.36, 0.0, 0.22, 1.0]     # camera (45-80 f)
 EXIT  = [0.8, 0.0, 1.0, 0.4]      # opacity and blinks only: a move made with it jumps in its last frame
 LEAVE = [0.6, 0.0, 0.9, 0.7]      # leaves the picture
 DROP  = [1/3, 0.0, 2/3, 1/3]      # falls (t squared): keys after the landing make the weight, see drop()
-SOFT  = [0.4, 0.0, 0.2, 1.0]
+SOFT  = [0.4, 0.0, 0.3, 1.0]
 IO    = [0.45, 0.0, 0.55, 1.0]
 LIN   = [0.0, 0.0, 1.0, 1.0]
 def bez(c, t):

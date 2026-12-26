@@ -333,6 +333,7 @@ MSYS_NO_PATHCONV=1 "$EXE" cli "$P" set /tracks/0/clips/1/transition '{"kind":"Wi
 | `Cross Fade` 0.5 | f120 | f104까지 이전 클립, f120 50/50, f136 새 클립 |
 
 ## 9. 모션 블러
+- **보통 값은 0.05다**(`set ID motion_blur=0.05`, 글도 같다). 한 프레임이 지나는 길을 나눠 섞는다: 느리면 5번, 빠를수록 촘촘하게 16번까지(2026-12 이전 빌드는 늘 5번이라 빠르면 겹쳐 보였다). 30 fps에서 셔터 180° 안팎이다. 1은 긴 잔상 효과다. 카메라와 null은 `set project motion.layer_camera=true motion.rig.shutter=180`(`layer_camera`가 꺼져 있으면 셔터가 듣지 않는다. 켠 뒤 `see`로 구도가 그대로인지 본다).
 - 클립: `set /tracks/T/clips/C/enhance/motion_blur 1` (0..1, script 가능). 뒤로만 끌리는 잔상, 창 = 2+round(6·s) 프레임. 변환 키 2개 이상이나 클립 애니메이션이 있어야 한다.
 - 결과(640 px/s로 움직이는 사각형): s=0 x 270–370 선명. s=1 x 195–370(75 px 꼬리), 꽉 찬 흰 코어 38 px, 앞 가장자리는 그대로.
 - 텍스트 `motion_blur`는 text.md, 카메라 셔터 블러는 depth-camera.md 참고.

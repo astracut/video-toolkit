@@ -38,14 +38,14 @@ shape rect|ellipse|line|arrow|polygon|star 시작 길이 w= h= [fill= stroke= st
 filter "이름" 시작 길이 [값=]
 null ["이름"]           parent ID[,ID]|camera NULL|none
 set ID[,ID]|project|camera 필드=값        저장되는 모든 필드. 안쪽은 shape.stroke_width=3
-anim ID T0>T1[>T2] y=0.2>0 opacity=0>1 [ease=out-expo[>in-cubic]]
+anim ID T0>T1[>T2] y=0.2>0 opacity=0>1 [ease=이름[>이름]]      ease는 비운다(§3.2)
 key ID 시각 필드=값 [ease=]       unkey ID [필드,…]
 move ID[,ID] 시각|+초|-초        split ID 시각      dup ID [시작]      del ID[,ID] [ripple]
 mix [gaming|daily] [트랙=역할[:LUFS]] [only]
 ```
 
-- 움직임은 `key`보다 `anim`이 짧고 정확하다. 구간마다 곡선을 `>`로 이어 쓴다: `ease=out-expo>in-cubic`. 직접 쓰면 `ease=[0.2,0.8,0.2,1]`.
-- 카메라도 같다: `anim camera 2>4 zoom=1>1.6 yaw=0>12 ease=in-out-cubic`. 진짜 깊이는 `set project motion.layer_camera=true`.
+- 움직임은 `key`보다 `anim`이 짧고 정확하다. 곡선은 §3.2.
+- 카메라도 같다: `anim camera 2>4 z=0>0.4 yaw=0>12`. 진짜 깊이는 `set project motion.layer_camera=true`.
 - 카메라와 null의 값은 **값마다 따로** 움직인다. `zoom`이 움직이는 도중에 `x`를 다른 곡선으로 움직여도 서로 망가뜨리지 않는다. 곡선이 겹친 구간은 프레임마다 키를 넣어 정확히 지키고 답에 알려 준다. 나중에 다른 글에서 그 움직임을 고칠 때는 `key` 하나로 바꾸지 말고 `anim`으로 처음부터 끝까지 다시 쓴다(경고가 그 줄을 알려 준다). 하나만 멈추려면 `unkey camera x`, 움직이는 값 옆에서 하나만 고정해 두려면 `set camera x=0.2`.
 - 키가 있는 값은 키를 따른다. 그런 값에 `set`을 하면 경고가 나오니 `unkey ID 필드`로 키를 먼저 뺀다.
 - 그룹 안을 늘리거나 줄이면 그룹 길이도 따라간다. 같은 글의 다음 줄에서 `set 42 duration=8`로 바로 늘려 쓸 수 있다. 안이 다 비면 그룹도 없어진다.
@@ -55,6 +55,8 @@ mix [gaming|daily] [트랙=역할[:LUFS]] [only]
 - CLI의 옛 명령(`group` `add-transition` `import-subtitles` `subtitle-track` `create-component` …)도 한 줄로 쓰고 이름을 인자로 넣을 수 있다: `g = group a b c name="가격 카드"`.
 - 한 줄짜리 글로만 되는 것: `undo`, `redo`, `captions [클립] [language=ko] [name=이름]`(자동 자막. 진행은 `look captions`). 창이 열려 있을 때만 된다. `undo`는 **내 글만** 되돌린다. 자동 자막도 내 것으로 친다. 그 뒤에 사용자가 무엇을 고쳤으면 거절하니, `look`을 하고 글로 바로잡는다. 되돌린 결과는 파일에도 바로 저장된다.
 - 자막의 시각은 `look speech`로 잰 말의 시각에 맞춘다. 자동 자막이 붙인 시각을 그대로 두지 않는다([subtitles.md](subtitles.md)).
+- **자주 거절당하는 모양**: `above=`에는 트랙 번호만 쓴다(`look`이 `2615/2606`으로 보여 주면 2606). `move ID 0.2`는 0.2초 **자리로**, `move ID +0.2`는 0.2초 **뒤로**. `fix`는 방금 거절된 글에만 듣는다. 같은 까닭으로 두 번 거절되면 짐작을 멈추고 `look`과 `help`를 보거나, 화면에 열린 것(글 쓰는 칸, 창)을 이름으로 말하며 닫아 달라고 한 번 부탁한다.
+- `!`로 시작하는 줄은 된 일이 아니라 고칠 일이다. 다 읽고 넘어간다.
 - 모르는 이름은 짐작하지 말고 묻는다: `help filters`, `help fonts pretendard`, `help "필터 이름"`(값과 범위), `help fields`.
 
 ### 3.1 이름과 도형
@@ -78,6 +80,20 @@ set /assets/A/name "가격 카드"
 ```
 
 **도형은 `shape`로 만든다.** 사각형, 둥근 카드, 알약(`radius` = 높이의 절반), 원, 선, 화살표, 바탕색을 위해 .png를 그리거나 `clip`으로 가져오지 않는다. 그라디언트, 그림자, 직접 그린 경로는 만든 도형의 `shape` 필드에 더한다([shapes-cards.md](shapes-cards.md)). 옛 빌드에 `shape`가 없으면 그 문서 §1의 두 번째 길을 쓴다. 역시 그림 파일이 필요 없다.
+
+### 3.2 곡선은 비워 둔다
+
+`ease`를 적지 않으면 편집기가 고른다: 들어오면(투명하거나 아주 작거나 화면 밖에서 시작하면. 카메라가 넓은 장면을 다니거나 다른 것에 매달려 있으면 투명도나 크기를 같은 줄에 함께 쓰거나 `ease=enter`, `ease=leave`를 적는다) `enter`, 큰 카드는 `enter-long`, 자리에서 자리로는 `move`, 멀리 가면 `move-long`, 카메라는 `pan`, 나가면 `leave`, 색과 투명도는 `soft`. 정점이 평균의 2–2.8배인 곡선들이다. `0>1>2`처럼 이어 쓰면 가운데서 서지 않고 지나간다.
+
+| 할 일 | 쓰는 법 |
+| --- | --- |
+| 길이를 먼저 정한다 | 답 0.1–0.25초, 글과 이름표 0.3–0.6, 카드와 제목 0.6–1.1, 카메라 0.8–1.6 |
+| 다른 느낌이 필요하다 | 이름으로: `ease=move-long`. 목록과 뜻은 `help eases`. 숫자를 직접 쓰는 것은 레퍼런스를 재서 옮길 때만 |
+| 이어 가며 지나간다 / 자리마다 선다 | `ease=flow` / 구간마다 `ease=move>move` |
+| 다 만들고 살핀다 | `look motion`(구간은 `look motion 3-9`, 하나는 `look motion 42`): 너무 짧은 큰 이동, 가운데서 서는 길, 튀는 시작과 멈춤, 블러 없는 빠른 이동을 짚어 준다. 한꺼번에 움직이는 수도 적힌다. 곡선이 가파른지는 말하지 않으니 붙은 프레임으로 본다 |
+| 눈으로 본다 | 가장 큰 움직임 3–8개를 붙은 프레임으로: `see "3-3.5/15"`. 한 번에 30장까지 |
+
+`out-expo`, `[0.55,0,0.1,1]` 같은 가파른 곡선을 짧은 움직임에 쓰지 않는다. 길의 대부분이 몇 프레임에 지나가 튀고 기는 것으로 보인다.
 
 ## 4. 소리: `mix`
 
@@ -119,7 +135,7 @@ mix gaming 3=voice:-16 only             이 트랙만, 크기도 직접
 | `size=720` `crop=X,Y,W,H` | 크기, 일부분만(0…1). 글자 끝, 모서리 확인 |
 | `exact` | 내보낼 때와 같은 방식으로 그린다. 크기는 `size`가 정한다: `"3.5 exact size=1080"` |
 
-한 번에 30장까지다. 여러 장을 크게 부르면 4K 한 장의 넓이에 맞춰 줄여 준다. 셔터(모션 블러)와 소리는 완성본에서 확인한다.
+고친 글이 `ok`로 돌아온 뒤에 본다. 한 번에 30장까지다. 여러 장을 크게 부르면 4K 한 장의 넓이에 맞춰 줄여 준다. 셔터(모션 블러)와 소리는 완성본에서 확인한다.
 
 ## 6. CLI
 

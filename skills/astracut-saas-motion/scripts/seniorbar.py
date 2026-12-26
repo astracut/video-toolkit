@@ -33,7 +33,7 @@ CARRY = ("shape", "leader", "container", "world", "speed", "place", "plain")
 ROLES = ("message", "support", "ambient")
 LEVEL = {"FAIL": 0, "WARN": 1, "INFO": 2}
 T = {"arrive_gap": 18, "arrivals": 3, "ambient": 1, "rest": 30, "rest_num": 45, "count_rest": 20, "calm": 36, "calm_win": 360,
-     "calm_px": 2.0, "big_px": 154.0, "big_scale": 0.20, "peak": 2.1, "peak_fail": 1.3, "tail": 0.25, "half": 0.40, "drift": 6.0,
+     "calm_px": 2.0, "big_px": 154.0, "big_scale": 0.20, "peak": 2.1, "peak_fail": 1.3, "tail": 0.25, "half": 0.40, "steep": 3.2, "steep_f": 12, "drift": 6.0,
      "over_text": 0.004, "over_big": 0.015, "over_small": 0.04, "over_max": 0.12, "handover": 0.15, "eye": 0.15, "cr": 4.5,
      "cap": 0.033, "text_min": 0.02, "margin": 0.05, "curves": 4, "springs": 2, "antic": 2, "loud": 0.4,
      # energy (B23): %W the picture travels in 10 s; professional films 73-700, a film that only cuts and fades 20-60
@@ -796,7 +796,7 @@ class Bar:
     def b6(self):
         big = [m for m in self.moves if (m["d"] >= T["big_px"] or m["sr"] >= T["big_scale"]) and not self.exempt(m)]
         self._big = big
-        const, slow, tail, half = [], [], [], []
+        const, slow, tail, half, steep = [], [], [], [], []
         name = lambda m: f"{m['sid']}.{m['name'].split('.', 1)[-1].split('/', 1)[-1]} f{self.f60(m['f0'])}"   # noqa: E731
         for m in big:
             if m["peak"] < T["peak_fail"]:
@@ -804,6 +804,9 @@ class Bar:
                 continue
             if m["peak"] < T["peak"]:
                 slow.append((m["peak"], f"{name(m)} {m['peak']:.2f}"))
+            # a camera that comes out of a cut already on its way is fastest on its first frame: nothing jumps there
+            if m["peak"] > T["steep"] and not (m["kind"] == "camera" and m["preset"] in ("enter", "arrive", "whip")) and m["dur"] / m["peak"] < T["steep_f"]:
+                steep.append((-m["peak"], f"{name(m)} {m['peak']:.2f} in {m['dur']:.0f}f (needs {T['steep_f'] * m['peak']:.0f}f)"))
             if m["tail"] < T["tail"] - 0.005:
                 tail.append((m["tail"], f"{name(m)} {m['tail']:.2f}"))
             push = m["kind"] == "camera" and m["preset"] in ("push", "punch", "dolly_zoom", "orbit", "enter") or m["d"] < T["big_px"]
@@ -815,12 +818,15 @@ class Bar:
             self.add("FAIL", "B6", "const", w(const), f"{len(const)} of {n} large moves run at constant speed (peak < 1.3)", "use an ease with one speed "
                      "peak (`enter`, `move`, `move-long`), or mark a real machine with \"mech\": true")
         if tail:
-            self.add("WARN", "B6", "tail", w(tail), f"{len(tail)} of {n} large moves stop too early (tail < .25)", "use `enter-long`, `move-long`, `snap`, "
+            self.add("WARN", "B6", "tail", w(tail), f"{len(tail)} of {n} large moves stop too early (tail < .25)", "use `enter-long`, `move-long`, "
                      "`pan` or `truck`, and give the move more frames, not a second key")
+        if steep:
+            self.add("WARN", "B6", "steep", w(steep), f"{len(steep)} of {n} large moves cross most of the way in a few frames (peak > 3.2, too short)",
+                     "leave the ease out or use `move`, `move-long`, `pan`; to keep the curve give the move the frames named here")
         if slow:
-            self.add("WARN", "B6", "peak", w(slow), f"{len(slow)} of {n} large moves have no clear speed peak (< 2.1)", "use `move`, `move-long` or `snap`")
+            self.add("WARN", "B6", "peak", w(slow), f"{len(slow)} of {n} large moves have no clear speed peak (< 2.1)", "use `move`, `move-long` or `pan`")
         if half:
-            self.add("WARN", "B6", "half", w(half), f"{len(half)} of {n} large moves reach half way late (> .40)", "bring the speed peak forward: `move` or `snap`")
+            self.add("WARN", "B6", "half", w(half), f"{len(half)} of {n} large moves reach half way late (> .40)", "bring the speed peak forward: `move` or `enter-long`")
 
     def b7(self):
         off, n = [], 0

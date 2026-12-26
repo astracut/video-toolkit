@@ -4,6 +4,7 @@ Frames below are film frames, places are world px (one row of tape is 150 high).
 import math, sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
 from film import *
+OUT, HERO, TRUCK, PAN, SOFT = [.1, .9, .2, 1], [.5, 0, 0, 1], [.7, 0, .1, 1], [.3, 0, .05, 1], [.4, 0, .2, 1]   # what this film was timed with; a new film takes film.py's (gentler) and longer moves
 MOD="studio.cargo.tape/world"
 END=896
 def width(t,fs,font="ExtraBold",sp=0.0): return text_w(t,fs,"Inter "+font,sp)

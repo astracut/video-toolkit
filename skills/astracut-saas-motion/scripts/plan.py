@@ -195,16 +195,24 @@ EASE.update({n: e["curve"] for n, e in camlib.LIB.items()})   # hit settle lead-
 SPRING_LEG = {0.3: [0.299, 0, 0.548, 1], 0.4: [0.279, 0, 0.509, 1], 0.5: [0.262, 0, 0.462, 1],
               0.6: [0.245, 0, 0.402, 1], 0.7: [0.231, 0, 0.321, 1]}     # one damped-spring leg per zeta (rmse <= .007)
 DECAY_R = {0.3: 0.372, 0.4: 0.254, 0.5: 0.163, 0.6: 0.095, 0.7: 0.046}   # amplitude ratio per half-cycle
+# enter*, move*, leave, soft and the camera's pan: the same numbers as AstraCut's own (`help eases`); it has no truck, wind,
+# release or spring-leg, and another settle. Until 2026-12 they were steeper (peaks 2.7-3.9, the camera's
+# "truck" 5.2): most of the way then lay in 4-8 frames, which reads as a jump followed by a crawl, not as weight.
 EASE.update({
-    "enter": [0.25, 0, 0.10, 1],        # v0 .01, pk 3.08@.18, t50 .26: default entrance (1-2 f slow-in, long settle)
-    "enter-quick": [0.30, 0.30, 0.12, 1],   # v0 1.0: <= 8 f tiny pieces only (starts at the average speed)
-    "enter-long": [0.33, 0, 0.18, 1],   # pk 2.70@.25: values, z/tilt entrances, plates >= 18 f
-    "move": [0.45, 0, 0.15, 1],         # pk 3.14@.31, t50 .35: keys and rig keys rest -> rest (asymmetric S)
-    "move-long": [0.55, 0, 0.10, 1],    # pk 3.94@.35: travel >= 300 px (rig or blur_motion: high peak)
+    "enter": [0.25, 0.4, 0.25, 1],      # v0 1.6, pk 2.40@.16, t50 .23: default entrance (already moving, long settle)
+    "enter-quick": [0.20, 0.60, 0.30, 1],   # v0 3.0: the answer to a click, 6-15 f only
+    "enter-long": [0.30, 0.15, 0.25, 1],    # v0 .5, pk 2.30@.24: values, z/tilt entrances, plates over 18 f
+    "move": [0.35, 0, 0.20, 1],         # pk 2.64@.27, t50 .33: keys and rig keys rest -> rest (asymmetric S)
+    "move-long": [0.40, 0, 0.20, 1],    # pk 2.73@.30, t50 .35: travel >= 300 px
+    "soft": [0.33, 0, 0.67, 1],         # pk 1.49@.50: slow drifts and values, > 2.5 s
     "wind": [0.30, 0, 0.50, 1],         # pk 1.70@.37: anticipation leg, arc bump legs
-    "release": [0.20, 0, 0.10, 1],      # pk 3.08@.14: the main move after a wind-up
-    "leave": [0.50, 0, 0.80, 0.40],     # v1 2.99: moving exits into the edge / cut (fade linear on top)
+    "release": [0.22, 0, 0.25, 1],      # pk 2.29@.20: the main move after a wind-up
+    "leave": [0.40, 0, 0.80, 0.50],     # v1 2.49: moving exits into the edge / cut (fade linear on top)
 })
+EASE_V4 = {"enter": [0.25, 0, 0.10, 1], "enter-quick": [0.30, 0.30, 0.12, 1], "enter-long": [0.33, 0, 0.18, 1],
+           "move": [0.45, 0, 0.15, 1], "move-long": [0.55, 0, 0.10, 1], "release": [0.20, 0, 0.10, 1],
+           "leave": [0.50, 0, 0.80, 0.40]}      # what the names meant to a plan of motion_version 4 or 3
+EASE_V5 = {n: EASE[n] for n in EASE_V4}
 EASE.update({f"spring-leg.{int(z * 10)}": c for z, c in SPRING_LEG.items()})
 CURVE_EPS = 0.002     # s: sub-frame curve slot (> AstraCut's KEYFRAME_TIME_EPSILON 0.001, keys stay strictly increasing)
 JITTER = [1.0, 0.6, 1.4, 0.8, 1.25, 0.7, 1.3]   # stagger "jitter" multipliers (rotated by crc32(id) % 7; layerfx.shape_steps tunes CV >= .2)
@@ -423,6 +431,10 @@ def find_exe():
 
 # ---------------------------------------------------------------- plan helpers
 class Plan:
+    def use_eases(self):
+        """The eases as this plan means them: an older one keeps the picture it was made with. The table is shared."""
+        EASE.update(EASE_V5 if self.v5 else EASE_V4)
+
     def __init__(self, path, out_dir=None):
         self.path = os.path.abspath(path)
         with open(path, encoding="utf-8") as f:
@@ -455,6 +467,7 @@ class Plan:
         self.v4 = self.mv >= 4
         self.v5 = self.mv >= 5
         self.motion_version = self.mv        # layerfx / assemble read this one
+        self.use_eases()
         self.src = copy.deepcopy(self.p)     # the plan as written (seniorbar: unknown fields, roles, joins)
         st = self.p.get("structure", "groups")
         if st is True:
@@ -2469,6 +2482,7 @@ SHAPE_ASSET = "shape-asset"      # not an editor command: execute() adds the med
 
 def compile_plan(plan, render=True):
     """Returns (cmds, report). cmds: list of {"c":[words], "bind":name?} plus one {"motion":{...}} entry."""
+    plan.use_eases()
     P = plan.p
     W, H, F = plan.W, plan.H, plan.F
     cmds, rows = [], []

@@ -650,7 +650,7 @@ def auto_dur(plan, w, h, frm, text=False, curve="enter", blur=False):
         try:
             import camlib
             c = _pm(plan).EASE.get(curve) if isinstance(curve, str) else curve
-            pk = camlib.stats(c or [0.25, 0, 0.10, 1])["pk"]
+            pk = camlib.stats(c or [0.25, 0, 0.10, 1])["pk"]   # only plans of version 4 and 3 come here
         except Exception:
             pk = 3.08
         f = min(max(f, int(math.ceil(pk * d / (16.0 if text else 32.0)))), 40)

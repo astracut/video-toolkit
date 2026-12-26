@@ -127,11 +127,11 @@ g6 = dup g5 0 y=216px
 ground = group g0 g1 g2 g3 g4 g5 g6 name="바탕"
 set ground x=1200px y=600px z=-3 scale=5
 key camera 0 zoom=1 x=0 y=0 z=0 pitch=0 yaw=0 rotation=0
-anim camera 2.6>3.8 yaw=0>-10 ease=[0.5,0,0.15,1]
-anim camera 6>7.4 x=0>2400px yaw=-10>0 ease=[0.5,0,0.15,1]
-anim camera 10>11.2 x=2400px>2560px z=0>0.2 ease=[0.5,0,0.15,1]
-anim camera 14>15.4 x=2560px>2400px y=0>1200px z=0.2>0 yaw=0>12 ease=[0.5,0,0.15,1]
-anim camera 18>19.2 yaw=12>0 z=0>0.25 ease=[0.5,0,0.15,1]
+anim camera 2.6>3.8 yaw=0>-10
+anim camera 6>7.4 x=0>2400px yaw=-10>0
+anim camera 10>11.2 x=2400px>2560px z=0>0.2
+anim camera 14>15.4 x=2560px>2400px y=0>1200px z=0.2>0 yaw=0>12
+anim camera 18>19.2 yaw=12>0 z=0>0.25
 ```
 
 - **바탕의 옅은 선**이 물체와 다른 빠르기로 흘러야 카메라가 가는 것으로 보인다. 제품의 것(모눈종이, 벽, 눈금)이면 더 좋다. 바탕의 가운데는 카메라 길의 가운데다. z=-3 scale=5는 가로 4800px, 세로 1500px 길과 yaw 12까지 덮었다. 더 가면 키우고 가장 먼 순간을 본다.

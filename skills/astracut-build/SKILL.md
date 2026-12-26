@@ -16,7 +16,7 @@ AstraCut(`starcut.exe`)을 명령으로 다루는 방법이다. 아래 내용은
 
 | 경로 | 언제 | 명령 모양 | 주의 |
 |---|---|---|---|
-| **라이브 MCP** `look` `edit` `see` `help` `mod` | 사용자가 보는 에디터에서 편집할 때(기본) | `edit {"script":"t = text \"안녕\" 1 2 size=96\nanim t 1>1.5 y=0.2>0 ease=out-expo"}` | GUI가 그 프로젝트를 MCP 연결로 열고 있어야 한다. 여러 줄을 한 번에 보낸다. 만들기와 내보내기는 없다. [references/edit.md](references/edit.md) |
+| **라이브 MCP** `look` `edit` `see` `help` `mod` | 사용자가 보는 에디터에서 편집할 때(기본) | `edit {"script":"t = text \"안녕\" 1 2 size=96\nanim t 1>1.5 y=0.2>0 opacity=0>1"}` | GUI가 그 프로젝트를 MCP 연결로 열고 있어야 한다. 여러 줄을 한 번에 보낸다. 만들기와 내보내기는 없다. [references/edit.md](references/edit.md) |
 | 같은 말의 CLI | 터미널에서 | `"$EXE" cli P.starcut.json look\|edit\|see\|help …` | 창이 열려 있으면 창에, 아니면 파일에 적용한다 |
 | 옛 MCP `project_cli` | 도구 목록에 `look`이 없는 옛 빌드 | `{"project":ABS,"revision":REV,"commands":[["key","5","0","x","-0.5"]]}` | 편집마다 최신 `revision`. [references/mcp.md](references/mcp.md) |
 | 헤드리스 CLI | 프로젝트 만들기, 내보내기, GUI 없이 빌드 | `"$EXE" cli P.starcut.json COMMAND ARGS...` | Git Bash에서는 `MSYS_NO_PATHCONV=1`을 붙인다(`/tracks/0`이 윈도 경로로 바뀐다) |
@@ -59,11 +59,11 @@ MCP 서버는 `"$EXE" --mods-mcp --workspace %LOCALAPPDATA%\AstraCut\MCP\Mods`�
 1. `set /motion/...`처럼 기본값이라 파일에 없는 필드의 하위를 set → `nothing at ...`. 부모 객체(`/motion`, `/camera`)를 통째로 set 한다.
 2. null id를 넣기 전에 `set /next_id`를 올리지 않음 → `Next identifier must exceed all used identifiers...`.
 3. JSON 키프레임에 `channels`를 빼면 z·pitch·yaw가 조용히 무시된다(기본 31). z 2048, pitch 32, yaw 64를 더한다.
-4. 한 키에서 시작하는 모든 채널은 같은 곡선을 탄다. 다른 곡선이 필요하면 키를 1프레임 어긋나게 둔다.
+4. 한 키에서 시작하는 모든 채널은 같은 곡선을 탄다. 한 물체가 같은 시각에 하는 일은 `anim` 한 줄에 쓴다(이동과 페이드를 함께). 다른 곡선이 필요하면 키를 1프레임 어긋나게 둔다. `anim`은 부딪치면 스스로 한 프레임 비키고 `!`로 알려 준다.
 5. 클립 피벗 필드는 `anchor_x`/`anchor_y`다. `pivot_x`는 `key`의 속성 이름일 뿐이다. 피벗은 회전에만 영향을 준다(scale은 항상 가운데 기준).
 6. `layer_camera`가 꺼져 있으면 카메라를 움직여도 시차가 없다.
 7. 렌즈 DOF(조리개·보케)는 없지만 깊이별 블러로 만든다. 정적 흐림은 클립 `effect` `{"kind":"Blur","strength":0.1~0.2}`(키 불가). 초점 당기기·블러 인/아웃은 클립 `vfx`의 `{"Builtin":"Blur"}` 블록 `keyframes.strength`(3D 장면에서 렌더 확인, depth-camera.md §9.1) 또는 `in`/`out` 단계(effects.md §3). 시그마 = 24 px × strength(캔버스와 무관, 1에서 멈춤). `add-filter 블러`가 만드는 Mod 블러는 세기 키를 무시한다. 텍스트 vfx Builtin Blur는 무효(Mod legacy-blur `in`만).
-8. 셔터(모션 블러)는 카메라와 null의 움직임에만 걸리고 샘플이 5개다. 1920 기준 약 32 px/프레임(가는 글자는 16)을 넘으면 복사본 5겹이 보이므로 휩에는 `/effects` GLSL 방향 블러를 그 프레임에만 더한다(depth-camera.md §4, effects.md §10.4).
+8. 셔터(모션 블러)는 카메라와 null의 움직임에만 걸리고 샘플이 5개다. 클립과 글이 스스로 움직이면 `motion_blur=0.05`(effects.md §9). 1920 기준 약 32 px/프레임(가는 글자는 16)을 넘으면 복사본 5겹이 보이므로 휩에는 `/effects` GLSL 방향 블러를 그 프레임에만 더한다(depth-camera.md §4, effects.md §10.4).
 9. 서리 유리(뒤 배경 블러): 3D 카메라가 움직이면 흐린 배경 복사본 + 알파 트랙 매트(shapes-cards.md §12.1). `/effects` 배경 블러 블록은 평면 샷에서만 맞다(카메라가 움직이면 어긋남). 색수차·8 fps 그레인·가장자리 블러·화면 전체 LUT는 `/effects` GLSL로 된다(effects.md §10). GLSL `uniform`은 키를 못 받는다(`strength` 키와 `time`으로 움직인다). LightSweep `center_x`는 화면 %가 아니라 클립 그림 %다. 비용: 1080p60 효과 전부 0.56 s/프레임 vs 기본 0.23(effects.md §13).
 10. 글꼴 이름 `Inter Bold`, `Inter Regular`는 없다(조용히 Arial). `Inter`, `Inter Medium`, `Inter SemiBold`, `Inter ExtraBold`, `Inter Black`, 700은 `"bold":true`. 한글은 `Pretendard`.
 11. 이 ffmpeg(9.x)에는 `-vsync`가 없다. 프레임 추출: `ffmpeg -v error -i OUT.mp4 -vf "select=eq(n\,N)" -fps_mode passthrough -frames:v 1 fN.png`.
@@ -73,6 +73,8 @@ MCP 서버는 `"$EXE" --mods-mcp --workspace %LOCALAPPDATA%\AstraCut\MCP\Mods`�
 15. 프로젝트 파일을 직접 쓸 때 시각을 반올림하지 않는다. 빈 프레임이 하나 생긴다(keys-curves.md §4).
 16. 텍스트는 같은 타임라인의 모든 클립 위에 그려진다. 글 위에 무엇을 올리려면 글을 그룹에 넣는다(text.md §3).
 17. **도형은 편집기의 도형으로 만든다**(`shape rect|ellipse|line|arrow|polygon|star …`, shapes-cards.md §1). 사각형, 둥근 카드, 알약, 원, 선, 단색·그라디언트 바탕을 위해 .png를 그리거나 가져오지 않는다. 투명 `blank.png`도 쓰지 않는다. 그림 파일은 사진, 로고, 화면 캡처, 도형으로 못 그리는 질감에만 쓴다.
+18. **음악과 효과음은 실제로 있는 것을 받아 쓴다.** 코드로 만들지 않고, 편집기에 든 합성 배경음과 효과음도 쓰지 않는다(`clip`이 거절한다). 찾는 법: `../astracut-sfx/references/music.md`.
+19. **시험 삼아 놓은 것은 이름을 "시험"으로 짓고 본 다음 바로 지운다.** 참고 사진은 `web`으로 보고 타임라인에 올리지 않는다.
 
 ## 5. 참고 문서
 

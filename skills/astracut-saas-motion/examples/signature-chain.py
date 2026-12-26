@@ -78,7 +78,7 @@ def full(i, x, y, h, w, prof, fill, **kw):
     return dict({"id": i, "shape": {"type": "path", "closed": True, "width": 0, "fill": fill, "points": pts}}, **kw)
 
 
-E_CLIMB, E_TRUCK, OUTC = [.55, 0, .12, 1], [.45, 0, .15, 1], [.6, 0, .9, .7]
+E_CLIMB, E_TRUCK, OUTC = [.4, 0, .2, 1], [.35, 0, .2, 1], [.6, 0, .9, .7]
 
 # ---------------------------------------------------------------- clock
 A, B, C, D = 204, 342, 146, 156
@@ -132,7 +132,7 @@ at = lambda f, pose, k=1.0, **kw: dict({"t": fr(f)}, **cam(pose[0] , pose[1], po
 camera = [
     at(0, P1, S, cut=True), at(W1[0], P1, S, ease=E_TRUCK), at(W1[1], P2, S), at(W2[0], P2, S, ease=E_CLIMB), at(W2[1], F3, S), at(M1[0], F3, S, ease=c1), at(A, mid, S),
     at(A, mid, cut=True, ease=c2), at(M1[1], HOME), at(t0B + FIRE - 2, HOME, ease=[.5, 0, .2, 1]), at(t0B + FIRE + 56, HOT_IN),
-    at(t0C, HOT_IN, ease=[.6, 0, .1, 1]), at(t0C + 66, WIDE), at(t0D, WIDE),
+    at(t0C, HOT_IN, ease=[.42, 0, .2, 1]), at(t0C + 66, WIDE), at(t0D, WIDE),
     at(t0D, HOME, cut=True)]
 
 # the ground stands in the world and has lines: only so does the eye see that the camera goes, and not the graph

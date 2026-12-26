@@ -73,7 +73,7 @@ r = Comp("Film", FILM); r.cam = Cam(focal=50)
 paper = Stage(r, (0, 0, 0), 1.0)                       # 자리: 가운데의 세계 좌표, 그 자리의 1 px = 세계 몇 px
 clip  = Stage(r, (-300, 0, -2450), .5, t0=-24)         # 종이보다 2450 px 앞. t0 = 이 샷의 0프레임이 영상의 몇 프레임인가
 clip.group(shot2, start=24, in_f=24); clip.image("Shadow", "shadow.png", w=900, start=24, end=400, lift=-10)     # start + t0는 0 이상. lift = 그 자리에서 눈 쪽으로 뜬 px
-r.cam.key(0,   clip.world(-800, 0), show=2.0, yaw=-20, pitch=8, ease=[.6, 0, .05, 1])   # 그 점을 본다. 세계의 1 px = 화면 2 px, 그래서 이 자리(m .5)의 1 px = 화면 1 px
+r.cam.key(0,   clip.world(-800, 0), show=2.0, yaw=-20, pitch=8, ease=[.36, 0, .22, 1])   # 그 점을 본다. 세계의 1 px = 화면 2 px, 그래서 이 자리(m .5)의 1 px = 화면 1 px
 r.cam.key(150, clip.world(60, 0),   show=2.0, yaw=20,  pitch=-7, ease=[.4, 0, .6, 1])
 r.cam.pass_(350, eye=(-14, -10, -2400), d=2400)        # 눈의 자리로 적는 키: 틈이나 창을 지나갈 때
 ```
@@ -97,7 +97,7 @@ r.cam.pass_(350, eye=(-14, -10, -2400), d=2400)        # 눈의 자리로 적는
 - 두 레이어의 앞뒤는 깊이로 정해진다. 깊이가 바뀌는 배우는 **지나갈 판이 나타나기 전에** 그 앞으로 나온다. 아니면 한 프레임에 뒤에서 앞으로 튄다 [M].
 - `save()`가 카메라 키와 움직이는 레이어의 수를 찍는다. 카메라가 없거나, 줌뿐이거나, 여러 물체를 단 null이 움직이면 `note: camera`로 알린다.
 
-곡선 이름: `OUT`(도착) `HERO`(중심 이동) `TRUCK` `PAN`(카메라) `LEAVE`(화면 밖으로) `DROP`(떨어짐) `SOFT` `IO` `LIN` `EXIT`. **`EXIT` `[0.8, 0, 1, 0.4]`는 불투명도와 깜빡임에만 쓴다.** 이동에 쓰면 마지막 프레임에 뛰고, `jumps in its last frame`이 찍힌다. 나갈 때는 `LEAVE` `[0.6, 0, 0.9, 0.7]`이고 길이 화면 밖에서 끝난다. `drop(닿는 프레임, 길이, 높이, 무게)`는 떨어져 두 번 되튀는 높이의 `Track`이다([principles.md](principles.md) §3.8).
+곡선 이름(값은 [timing-easing.md](timing-easing.md) §1e의 `enter` `move` `truck` `pan`과 같다. `examples/`의 세 영상은 옛 곡선에 맞춰 길이를 정했기에 파일 앞에서 옛 값을 따로 적는다. 새 영상에 베끼지 않는다): `OUT`(도착) `HERO`(중심 이동) `TRUCK` `PAN`(카메라) `LEAVE`(화면 밖으로) `DROP`(떨어짐) `SOFT`(편집기의 `soft`와 다른 값) `IO` `LIN` `EXIT`. **`EXIT` `[0.8, 0, 1, 0.4]`는 불투명도와 깜빡임에만 쓴다.** 이동에 쓰면 마지막 프레임에 뛰고, `jumps in its last frame`이 찍힌다. 나갈 때는 `LEAVE` `[0.6, 0, 0.9, 0.7]`이고 길이 화면 밖에서 끝난다. `drop(닿는 프레임, 길이, 높이, 무게)`는 떨어져 두 번 되튀는 높이의 `Track`이다([principles.md](principles.md) §3.8).
 
 모드의 규칙(좌표, `canvas`, 카메라와 같은 함수, 카메라 블러)은 [mods.md](mods.md) §3.6이다. film.py는 모드 파일의 해시를 `package_hash`에 적는다. 그래서 모드를 고치면 그룹 캐시도 새로 그려진다.
 

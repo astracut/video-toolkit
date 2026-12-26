@@ -1,11 +1,13 @@
 ---
 name: astracut-sfx
-description: Use when a video edit needs sound effects (효과음, SFX, 클릭음, 우시, 팝, 알림음, 타이핑 소리, 전환음) found on the web, downloaded, chosen, levelled or placed on an AstraCut timeline. Recorded or library sounds only, never synthesized by code. Also says which sounds game channels and daily-life/vlog channels use in which situation (킬, 실패, 갑툭튀, 자막, 요리, 언박싱, 타임랩스). Covers research (YouTube breakdowns, articles), licences, the shared sfxdir and its library of downloaded sounds by role, picking by measurement, and aligning the peak to the exact frame with AstraCut CLI/MCP commands.
+description: Use when a video edit needs sound effects (효과음, SFX, 클릭음, 우시, 팝, 알림음, 타이핑 소리, 전환음) found on the web, downloaded, chosen, levelled or placed on an AstraCut timeline. Recorded or library sounds only, never synthesized by code. Also says which sounds game channels and daily-life/vlog channels use in which situation (킬, 실패, 갑툭튀, 자막, 요리, 언박싱, 타임랩스). Covers research (YouTube breakdowns, articles), licences, the shared sfxdir and its library of downloaded sounds by role, picking by measurement, and aligning the peak to the exact frame with AstraCut CLI/MCP commands. Also background music (배경음악, BGM, 음악): real pieces found by mood and tempo and downloaded with their credit, never generated and never the editor's built-in tunes.
 ---
 
 # AstraCut 효과음 찾기 · 내려받기 · 배치
 
 **소리를 코드로 만들지 않는다.** numpy, ffmpeg `sine`/`anoisesrc`, 신시사이저 스크립트로 처음부터 만든 소리는 쓰지 않는다. 사람이 만들거나 녹음한 소리를 내려받아 쓴다. 받은 파일을 자르고, 페이드를 걸고, 빠르기와 크기를 바꾸는 것은 편집이라 괜찮다.
+
+**배경음악도 가져온다.** 곡을 만들거나 편집기에 든 합성 배경음(Calm pad, Upbeat pulse, Lo-fi beat)을 쓰지 않는다. 찾기, 고르기, 깔기, 출처 적기는 [music.md](references/music.md)에 있다. 음악은 느낌을 정한 다음 장면의 초를 정하기 **전에** 고른다.
 
 **게임 영상이나 일상·브이로그라면 먼저 [상황별 표](references/by-situation.md)를 본다.** 41개 상황마다 역할, 맞출 프레임, 빼야 할 때가 있다. SaaS·앱 영상은 아래 3절과 5절을 쓴다.
 
@@ -140,7 +142,7 @@ set /tracks/2/clips/0/speed 1.12                                      (빠르기
 set /tracks/2/clips/0/keep_pitch false
 ```
 
-- 같은 역할의 효과음은 **한 트랙에 시간순**으로 둔다. 겹치는 소리만 트랙을 늘린다. 배경음악은 별도 트랙.
+- 같은 역할의 효과음은 **한 트랙에 시간순**으로 둔다. 겹치는 소리만 트랙을 늘린다. 배경음악은 별도 트랙([music.md](references/music.md)).
 - 검증: `starcut.exe --project PROJECT --export out.mp4`로 내보낸 뒤 어택 위치를 잰다. 완성본 전체는 6절의 도구로 한 번에 잰다.
 
 ```powershell

@@ -946,9 +946,9 @@ class V4EaseTests(unittest.TestCase):
                "beat": [0.60, 0.14, 0.12, 0.81], "land": [0.15, 0.25, 0, 1]}
         for k, v in old.items():
             self.assertEqual(P.EASE[k], v, k)
-        new = {"enter": [0.25, 0, 0.10, 1], "enter-quick": [0.30, 0.30, 0.12, 1], "enter-long": [0.33, 0, 0.18, 1],
-               "move": [0.45, 0, 0.15, 1], "move-long": [0.55, 0, 0.10, 1], "wind": [0.30, 0, 0.50, 1],
-               "release": [0.20, 0, 0.10, 1], "leave": [0.50, 0, 0.80, 0.40], "spring-leg.3": [0.299, 0, 0.548, 1],
+        new = {"enter": [0.25, 0.4, 0.25, 1], "enter-quick": [0.20, 0.60, 0.30, 1], "enter-long": [0.30, 0.15, 0.25, 1],
+               "move": [0.35, 0, 0.20, 1], "move-long": [0.40, 0, 0.20, 1], "wind": [0.30, 0, 0.50, 1],
+               "release": [0.22, 0, 0.25, 1], "leave": [0.40, 0, 0.80, 0.50], "spring-leg.3": [0.299, 0, 0.548, 1],
                "spring-leg.4": [0.279, 0, 0.509, 1], "spring-leg.5": [0.262, 0, 0.462, 1],
                "spring-leg.6": [0.245, 0, 0.402, 1], "spring-leg.7": [0.231, 0, 0.321, 1]}
         for k, v in new.items():
@@ -956,17 +956,39 @@ class V4EaseTests(unittest.TestCase):
         self.assertEqual(P.EASE["spring-leg"], P.spring_leg(0.45))
         for k in new:      # no new name shadows a camera library curve
             self.assertNotIn(k, camlib.LIB)
+        self.assertEqual(P.EASE_V4, {
+            "enter": [0.25, 0, 0.10, 1], "enter-quick": [0.30, 0.30, 0.12, 1], "enter-long": [0.33, 0, 0.18, 1],
+            "move": [0.45, 0, 0.15, 1], "move-long": [0.55, 0, 0.10, 1], "release": [0.20, 0, 0.10, 1], "leave": [0.50, 0, 0.80, 0.40]})
+
+    def setUp(self):
+        P.EASE.update(P.EASE_V5)      # another test may have loaded an older plan
+
+    def test_an_older_plan_leaves_later_ones_their_curves(self):
+        with tempfile.TemporaryDirectory() as d:
+            def plan(version):
+                f = Path(d) / f"v{version}.json"
+                f.write_text(json.dumps({"project": "a.starcut.json", "motion_version": version, "fps": 60, "shots": [{"id": "a", "start": 0, "dur": "60f", "layers": []}]}))
+                return P.Plan(str(f), out_dir=d)
+            old, new = plan(4), plan(5)
+        self.assertEqual(P.EASE["enter"], P.EASE_V5["enter"])
+        old.use_eases()
+        self.assertEqual(P.EASE["enter"], P.EASE_V4["enter"])
+        new.use_eases()
+        self.assertEqual(P.EASE["move"], P.EASE_V5["move"])
 
     def test_curve_stats_v4(self):
-        """T2: camlib.stats of the new curves match the library table (v0, peak, t50 +-0.02); enter f1 at 12 f < 8 %."""
-        table = {"enter": (0.01, 3.08, 0.26), "enter-quick": (1.01, 2.95, 0.24), "move": (0.0, 3.14, 0.35),
-                 "wind": (0.01, 1.70, 0.43), "release": (0.02, 3.08, 0.24), "leave": (0.0, 3.00, 0.78)}
-        for k, (v0, pk, t50) in table.items():
-            s = camlib.stats(P.EASE[k])
+        """T2: camlib.stats of the curves match the library table (v0, peak, t50 +-0.02); the old enter f1 at 12 f < 8 %."""
+        table = {"enter": (1.61, 2.40, 0.23), "enter-quick": (3.0, 3.02, 0.18), "move": (0.01, 2.64, 0.33),
+                 "wind": (0.01, 1.70, 0.43), "release": (0.01, 2.29, 0.30), "leave": (0.0, 2.50, 0.73)}
+        old = {"enter": (0.01, 3.08, 0.26), "enter-quick": (1.01, 2.95, 0.24), "move": (0.0, 3.14, 0.35),
+               "release": (0.02, 3.08, 0.24), "leave": (0.0, 3.00, 0.78)}
+        rows = [(P.EASE, k, v) for k, v in table.items()] + [(P.EASE_V4, k, v) for k, v in old.items()]
+        for eases, k, (v0, pk, t50) in rows:
+            s = camlib.stats(eases[k])
             self.assertAlmostEqual(s["v0"], v0, delta=0.02, msg=k)
             self.assertAlmostEqual(s["pk"], pk, delta=0.02, msg=k)
             self.assertAlmostEqual(s["t50"], t50, delta=0.02, msg=k)
-        self.assertLess(float(camlib.bez(P.EASE["enter"], [1 / 12])[0]), 0.08)
+        self.assertLess(float(camlib.bez(P.EASE_V4["enter"], [1 / 12])[0]), 0.08)
 
     def test_split_curve_matches_bez(self):
         """T7 (unit): split_curve halves reproduce camlib.bez sampling (max error < 1e-4), overshoot-big included."""

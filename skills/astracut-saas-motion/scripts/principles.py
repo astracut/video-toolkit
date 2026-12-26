@@ -575,7 +575,8 @@ def check_tele(c):
                             a = (TELE_OP - S.op[i - 1]) / (S.op[i] - S.op[i - 1])
                             d = dist(i - 1) + a * (d - dist(i - 1))
                         p = 1 - d / d0
-                        if p >= TELE_PROG + (0.05 if getattr(plan, "v5", False) else 0):   # 5: the fade starts 1 f after the move
+                        # 5: the fade starts 1 f after the move, and `enter` is already moving when it begins
+                        if p >= TELE_PROG + (0.15 if getattr(plan, "v5", False) else 0):
                             prog_hit = (p, int(S.f[i]), int(S.f[i]) - fa)
                         break
         if worst and worst[0] > thr:
@@ -585,8 +586,8 @@ def check_tele(c):
                   f"auto dur), move it on a rig, or add blur_motion")
         if prog_hit:
             c.add("WARN", "P-TELE", rec.sid, f"{_label(plan, rec)} f{prog_hit[1]}: the entrance is {prog_hit[0] * 100:.0f} % done on the "
-                  f"first frame it reads (opacity >= {TELE_OP}, +{prog_hit[2]}f): the eye sees it arrive, not travel; use `enter` "
-                  f"(slow-in) with a linear fade")
+                  f"first frame it reads (opacity >= {TELE_OP}, +{prog_hit[2]}f): the eye sees it arrive, not travel; give it "
+                  f"more frames or let it fade in sooner (linear), with `enter` or `enter-long`")
 
 
 def check_squash(c):
