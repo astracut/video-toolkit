@@ -8,6 +8,7 @@ SaaS·앱 UI 모션그래픽, 게임 플레이, 세로 쇼츠를 AstraCut으로 
 | --- | --- |
 | SaaS·앱 UI 모션그래픽 연출: 컷 분해, 등장 순서, 프레임 타이밍과 곡선, 컷 사이 전환, 3D 깊이와 카메라, 효과음, 바로 쓰는 샷 템플릿 8종 | [astracut-saas-motion](skills/astracut-saas-motion/SKILL.md) · [샷 템플릿](skills/astracut-saas-motion/references/shot-templates.md) |
 | AstraCut을 MCP·CLI로 실제로 만들기: 키프레임, 곡선, z·카메라·null, 도형 카드, 텍스트, 효과, 내보내기 | [astracut-build](skills/astracut-build/SKILL.md) |
+| 큰 영상을 여러 AI가 한 타임라인에서 나눠 만들기: 혼자 할지 나눌지, 나누는 법, 맡기는 글, 이음새 확인 | [astracut-team](skills/astracut-team/SKILL.md) |
 | 클릭·전환·글리치·충격음 가져오기와 배치 | [astracut-sfx](skills/astracut-sfx/SKILL.md) · [sfxdir 효과음](sfx/README.md) |
 | 분위기로 참고할 장면 선택 | [다섯 가지 편집법](analysis/README.md) |
 | 목소리와 배경음악의 크기 비교 | [다섯 채널 음량 평균](analysis/levels/README.md) |
@@ -25,7 +26,7 @@ git clone https://github.com/astracut/video-toolkit.git
 Set-Location video-toolkit
 $skillFolder = Join-Path $env:USERPROFILE '.codex/skills'
 New-Item -ItemType Directory -Path $skillFolder -Force | Out-Null
-Copy-Item -Recurse -Force -Path 'skills/astracut-saas-motion', 'skills/astracut-build', 'skills/astracut-sfx' -Destination $skillFolder
+Copy-Item -Recurse -Force -Path 'skills/astracut-saas-motion', 'skills/astracut-build', 'skills/astracut-sfx', 'skills/astracut-team' -Destination $skillFolder
 (Resolve-Path './sfxdir').Path | Set-Content -Encoding utf8 (Join-Path $skillFolder 'astracut-sfx/sfxdir.path')
 ```
 
