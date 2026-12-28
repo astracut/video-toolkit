@@ -138,7 +138,7 @@ Checks (check/compile/run print them): camera move log, motion budget per shot a
   a report: a still camera is a choice), density report (a gate only for "kind": "montage"), empty frames > 18 f / 1-2 f
   flashes at cuts, vanish, background coverage, read/end-card margin (ui parts: their w x h box,
   not the shadow pad; own in/out skipped) and cap height, draw order of overlapping world layers vs AstraCut's
-  origin-depth sort, text lines AstraCut would wrap (> 0.9*W - 2*ceil(0.3*font_size)), src PNGs over AstraCut's
+  origin-depth sort, text lines too wide for the picture (> 0.9*W - 2*ceil(0.3*font_size)), src PNGs over AstraCut's
   64 MiB raster cap; look: bloom/glow exposure > 0.4, glass under camera z/yaw/pitch moves, blur_motion speed and
   shutter, clip "adjust" on a PNG layer.
 Requires: Python 3.9+, Pillow, numpy. The staged AstraCut exe: env ASTRACUT_EXE or the newest
@@ -3477,13 +3477,13 @@ def resolve_layer(plan, L, render, asset, blank_asset):
         for ph_, blk_ in layerfx.text_blur_block(plan, L, dur):     # split units ("blur" [px, 0]) / rolling counter digits
             vfx[ph_].append((VFX_ORDER["blur"], len(vfx[ph_]), blk_))
         disp = [text_adv(L, L["text"]), L.get("size", 64)]
-        fs_a = st.get("font_size", L.get("size", 64) / comp)      # AstraCut wraps a line at 0.9 W - 2 ceil(0.3 font_size)
+        fs_a = st.get("font_size", L.get("size", 64) / comp)      # a line fits up to 0.9 W - 2 ceil(0.3 font_size)
         lim = 0.9 * W - 2 * math.ceil(0.3 * fs_a)                 # (media.rs flat_caption_laid); origin left/right breaks too
         for line in L["text"].split("\n"):
             wa = text_adv(L, line) / comp
             if wa > lim:
-                plan.warn.append(f"{lid}: text line {line[:24]!r} is {wa:.0f}px wide in AstraCut units > {lim:.0f}px: AstraCut wraps it "
-                                 f"onto a second line (limit 0.9*W - 0.6*font_size). Shorten it, lower the size, or split it into words / lines")
+                plan.warn.append(f"{lid}: text line {line[:24]!r} is {wa:.0f}px wide in AstraCut units > {lim:.0f}px: too wide "
+                                 f"for the picture (limit 0.9*W - 0.6*font_size). Shorten it, lower the size, or split it into words / lines")
     else:
         raise ValueError(f"layer {lid}: unknown kind {kind!r}")
 

@@ -407,16 +407,16 @@ class CheckTests(PlanCase):
         self.assertFalse(self.warns(pl, "does not cover"))
         self.assertLessEqual(max(P.cover_factor(pl, bg, f) for f in range(90)) / bg.scale_mul, 1.0)
 
-    def test_text_line_that_astracut_would_wrap(self):
+    def test_text_line_that_is_too_wide(self):
         def text(s):
             return {"id": "t", "kind": "text", "text": s, "font": "Inter Medium", "size": 120, "pos": [0, 0]}
         # prompt-box v1: this line wrapped as "regi" / "on" in the render (0.9*W - 2*ceil(0.3*size) = 1656 px)
         pl, _ = self.compile([{"id": "a", "start": 0, "dur": "60f", "layers": [text("Summarize churn by plan and region")]}],
                              canvas=(1920, 1080, 60), checks=True)
-        self.assertTrue(self.warns(pl, "wraps"))
+        self.assertTrue(self.warns(pl, "too wide"))
         pl, _ = self.compile([{"id": "a", "start": 0, "dur": "60f", "layers": [text("Summarize churn by region")]}],
                              canvas=(1920, 1080, 60), checks=True)
-        self.assertFalse(self.warns(pl, "wraps"))
+        self.assertFalse(self.warns(pl, "too wide"))
 
     def test_draw_order_across_rigs(self):
         # AstraCut sorts world layers by the eye depth of each layer's origin (rig chain + own z, not its own x/y):

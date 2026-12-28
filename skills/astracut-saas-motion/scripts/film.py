@@ -69,6 +69,14 @@ def face_font(font, bold=False):
             except OSError: continue
             if ((n[0] or "").lower(), (n[1] or "").lower().replace(" ", "")) in (want, (font.lower(), st.lower())): _faces[key] = t; return t
     raise SystemExit(f"font {font!r}{' bold' if bold else ''} is not where the editor looks ({', '.join(_font_dirs())}): it would draw Arial")
+def broken(line, wide, room):
+    """line with a break before each word that would go past room. The editor itself breaks only where a break was typed."""
+    lines = [""]
+    for word in line.split(" "):
+        longer = f"{lines[-1]} {word}" if lines[-1] else word
+        if lines[-1] and wide(longer) > room: lines.append(word)
+        else: lines[-1] = longer
+    return "\n".join(lines)
 def text_w(t, size, font="Inter ExtraBold", spacing=0.0, bold=False):
     """Width in px of one line as the editor sets it (font_size is the line height, not the em)."""
     f = face_font(font, bold); a, d = f.getmetrics()
@@ -298,10 +306,12 @@ class Comp:
         s.assets.append(dict(id=i, path=path, name=comp.name, kind="Video", duration=T(comp.dur), width=comp.w, height=comp.h, has_audio=False))
         s.comps.append(dict(asset_id=i, contents=j)); return i
     def text(s, t, x=0, y=0, size=100, color="#FFFFFF", font="Inter ExtraBold", start=0, end=None, spacing=0.0, align="Center", z=0.0, op=1.0, wrap=False, **f):
-        """x is the middle of the block. spacing in em. wrap=True lets the editor break the line."""
+        """x is the middle of the block. spacing in em. wrap=True breaks a line that is too wide between its words."""
         assert abs(x) <= s.w/2 and abs(y) <= s.h/2, f"a text stays inside its picture: {t!r} at {x}, {y}. Put it in a group to move it out"
-        font, f["bold"] = face(font, f.get("bold", False)); w = max(text_w(q, size, font, spacing, f["bold"]) for q in t.split("\n")); side = 2 * math.ceil(.3 * size)
-        if not wrap and w > .9 * s.w - side: raise SystemExit(f"{s.name}: the editor breaks {t!r} inside a word: the line is {w:.0f} px, a canvas of {s.w} px holds {.9*s.w - side:.0f}. Give the group w = {math.ceil((w + side + 2) / .9)} or more")
+        font, f["bold"] = face(font, f.get("bold", False)); side = 2 * math.ceil(.3 * size); room = .9 * s.w - side; wide = lambda q: text_w(q, size, font, spacing, f["bold"])
+        if wrap: t = "\n".join(broken(line, wide, room) for line in t.split("\n"))
+        w = max(wide(q) for q in t.split("\n"))
+        if w > room: raise SystemExit(f"{s.name}: {t!r} does not fit into the picture: the line is {w:.0f} px, a canvas of {s.w} px holds {.9*s.w - side:.0f}. Give the group w = {math.ceil((w + side + 2) / .9)} or more")
         end = s.dur if end is None else end
         o = dict(copy.deepcopy(templates()["text"]), id=s.id(), text=t, start=T(start), duration=span(start, end), font=font, font_size=size, color=rgba(color), background=[0,0,0,0],
                  position_x=x/(s.w/2), position_y=y/(s.h/2), letter_spacing=round(spacing*20, 3), align=align, opacity=op, keyframes=[])

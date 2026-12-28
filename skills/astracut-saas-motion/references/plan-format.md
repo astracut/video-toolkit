@@ -928,7 +928,7 @@ rig 키 값(`from`·`to` 모두 **쉬는 자세 기준**, 누적 아님):
 | `dead frames fA-fB: no content layer visible` | WARN(> 18f) | 배경 말고 보이는(불투명도 ≥ 0.1, 화면 안) 레이어가 없는 프레임. 컷을 넘는 것을 두거나(`join`) 첫 부품을 앞당긴다. 렌더에서는 V7a가 0.5 s 넘으면 FAIL이다. taskloop-teaser 렌더에서 측정한 빈 프레임(taskloop-teaser@9.517–9.567)을 같은 프레임(f572–f573)으로 잡는다 |
 | `X: visible only fA-fB next to a cut (1-2 frame flash)` | WARN | 컷 옆에서 1–2프레임만 보이는 레이어 |
 | `X should cover Y where they overlap (fN) but AstraCut draws it behind` | WARN | 겹친 두 월드 레이어의 그리기 순서가 3D 앞뒤와 반대다(§8: AstraCut은 레이어 원점 깊이로 정렬). 두 레이어를 같은 rig에 두거나, 위에 올 레이어 z를 0.02–0.05(기울기가 크면 더) 올리거나, 카드 PNG에 굽는다. 통합 뒤: 7×7 격자 중 ≥ 10점이 두 내용 상자(png는 알파 > 8 상자) 안일 때만 |
-| `X: text line '…' is Npx wide … AstraCut wraps it` | WARN | AstraCut 텍스트는 한 줄이 0.9·W − 2·ceil(0.3·font_size)(1920, size 200에서 1,608 px)를 넘으면 줄을 바꾼다(media.rs, 렌더 확인: prompt-box v1 `regi`/`on`). 줄바꿈되면 `origin: "left"` 위치도 틀어진다. 줄이거나 size를 낮추거나 단어·줄로 나눈다 |
+| `X: text line '…' is Npx wide … too wide for the picture` | WARN | AstraCut 텍스트는 한 줄이 0.9·W − 2·ceil(0.3·font_size)(1920, size 200에서 1,608 px)를 넘으면 화면 밖으로 나간다. 편집기는 줄을 저절로 바꾸지 않는다(0.2.2 이전 판은 바꿨다). 줄이거나 size를 낮추거나 단어·줄로 나눈다 |
 | `X: SRC is WxH = N MP …` | WARN | AstraCut 일반 렌더러는 64 MiB RGBA(16.7 MP)를 넘는 그림을 거부하고 내보내기가 0프레임에서 실패한다. 줄인다. ui 부품은 ui.py가 16 MP 아래로 알아서 낮춰 그린다(예: `glow` r 1300) |
 | `S: camera … eases out to a stop (inout) and a hold follows` | WARN | §9.4 |
 | `S: lock (…) overlaps camera moves` | WARN | lock 구간에 floor·drift 아닌 카메라 움직임이 있다 |
