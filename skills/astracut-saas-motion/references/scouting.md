@@ -46,7 +46,7 @@ ego-browser로 할 때(v2.3 기준, 안내와 다르면 안내를 따른다):
 | 찾는 것 | 검색어 틀 | 메모 |
 |---|---|---|
 | 제품 영상 | `Introducing <제품·기능>`, `Introducing the new <제품>`, `<브랜드> launch film`, `<브랜드> <행사 이름> <연도>` | 공식 제목이 대개 이 꼴이다. 가장 잘 나온다 |
-| 스튜디오 | `<스튜디오> <브랜드>`, `<스튜디오> product film`, 스튜디오 채널의 영상 목록 | 시작점: Ordinary Folk, BUCK, Oddfellows, Cub Studio. 검색어에 개인의 이름은 넣지 않는다 |
+| 스튜디오 | `<스튜디오> <브랜드>`, `<스튜디오> product film`, 스튜디오 채널의 영상 목록 | 검색어에 개인의 이름은 넣지 않는다 |
 | 재료로 찾기 | `dither brand film`, `cut paper product animation`, `pixel art launch video`, `kinetic typography title sequence` | "다른 것"을 고를 때 |
 | 같은 장면의 두 수준 | `linear vs eased ui animation comparison`, `amateur vs professional animation After Effects`, `why your animations look cheap`, `SaaS video cheap vs expensive` | 무엇이 싸 보이는지 배울 때. 룩 레퍼런스로는 안 쓴다 |
 | 디자인 모음 | 브랜드 사례 글(`<스튜디오> case study <브랜드>`) | 콘티와 스타일 프레임이 있다 |

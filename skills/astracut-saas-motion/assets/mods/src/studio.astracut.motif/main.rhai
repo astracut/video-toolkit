@@ -2,7 +2,7 @@
 fn frame(feature, ctx, p) {
     let px = ctx.resolution[1].to_float() / p.canvas;
     let u = #{ px: px };
-    if feature == "card" { u.turn = p.angle * PI() / 180.0; }
+    if feature == "card" || feature == "pointer" { u.turn = p.angle * PI() / 180.0; }
     if feature == "stroke" { u.turn_a = p.turn_a * PI() / 180.0; u.turn_b = p.turn_b * PI() / 180.0; }
     if feature == "slice" {
         if p.gap == 0.0 && p.shift == 0.0 && p.spin == 0.0 { return #{ bypass: true }; }

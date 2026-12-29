@@ -1,0 +1,73 @@
+# 5 · 13.25-15.4 s · ONE BECOMES MANY. The sheet closes round its line and is a pill. Behind it stands a whole wall of
+# pills. Nothing flies out: the wall was there all the time, hidden, and the camera only steps back.
+# WHY pills: a pill with a coin in it is a switch (the logo's two shapes, lying down). Coin on the left: owed. Coin on
+# the right: paid. The two words need no keys: they lie UNDER the two places of the coin, and it covers one of them.
+# A copy of a group shares its inside: change a word in one and it changes in all. So the group holds what is the same in
+# all pills, and the name is a clip of its own. One client = paper (dup), name, coin (dup), 0.002 apart in z.
+s5_base = filter "studio.astracut.motif/card" 12.3 10.7 width=1880 height=460 radius=230 fill=[0.306,0.62,0.533,1]
+s5_lit = filter "studio.astracut.motif/card" 12.3 10.7 width=320 height=320 radius=160 x=-710 fill=[0.663,0.898,0.784,1]
+anim s5_lit 14.05>14.6 width=320>1880 height=320>460 radius=160>230 x=-710>0
+s5_owed = text "owed" 12.3 10.7 font="Inter ExtraBold" size=130 letter_spacing=-0.6 color=#0B2B26 x=710px
+s5_paid = text "paid" 12.3 10.7 font="Inter ExtraBold" size=130 letter_spacing=-0.6 color=#0B2B26 x=-710px
+s5_pill = group s5_base s5_lit s5_owed s5_paid name="Pill · lights up when paid"
+set s5_pill/s5_base,s5_pill/s5_lit above=1
+s5_c = filter "studio.astracut.motif/card" 12.3 10.7 width=320 height=320 radius=160 x=-710 fill=[1,0.361,0.169,1] light=0.55
+anim s5_c 14.05>14.6 x=-710>710
+s5_coin = group s5_c name="Coin of a pill"
+set s5_pill z=-0.04 x=1400px y=-560px
+set s5_coin z=-0.036 x=1400px y=-560px
+s5_w1 = text "Omar 320" 13 6.4 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=1400px y=-560px z=-0.038
+# THE WAVE needs no new keys: `dup ID START` takes the keys along. A copy that starts 0.12 s after the first one (12.3) is
+# paid 0.12 s after it (14.05). The starts are hidden behind the sheet. From the upper left to the lower right.
+s5_p2 = dup s5_pill 12.42 x=3400px y=-560px
+s5_c2 = dup s5_coin 12.42 x=3400px y=-560px
+s5_w2 = text "Rosa 760" 13 6.4 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=3400px y=-560px z=-0.038
+s5_p3 = dup s5_pill 12.54 x=5400px y=-560px
+s5_c3 = dup s5_coin 12.54 x=5400px y=-560px
+s5_w3 = text "Lena 1,090" 13 6.4 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=5400px y=-560px z=-0.038
+s5_p4 = dup s5_pill 12.54 x=1400px y=640px
+s5_c4 = dup s5_coin 12.54 x=1400px y=640px
+s5_w4 = text "Nils 480" 13 6.4 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=1400px y=640px z=-0.038
+s5_p5 = dup s5_pill 12.66 x=4400px y=40px
+s5_c5 = dup s5_coin 12.66 x=4400px y=40px
+s5_w5 = text "Ada 1,640" 13 6.4 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=4400px y=40px z=-0.038
+s5_p6 = dup s5_pill 12.78 x=5400px y=640px
+s5_c6 = dup s5_coin 12.78 x=5400px y=640px
+s5_w6 = text "Kofi 2,100" 13 6.4 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=5400px y=640px z=-0.038
+s5_p7 = dup s5_pill 12.78 x=1400px y=1840px
+s5_c7 = dup s5_coin 12.78 x=1400px y=1840px
+s5_w7 = text "Ines 890" 13 6.4 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=1400px y=1840px z=-0.038
+s5_p8 = dup s5_pill 12.9 x=3400px y=1840px
+s5_c8 = dup s5_coin 12.9 x=3400px y=1840px
+s5_w8 = text "Theo 560" 13 6.4 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=3400px y=1840px z=-0.038
+s5_p9 = dup s5_pill 13.02 x=5400px y=1840px
+s5_c9 = dup s5_coin 13.02 x=5400px y=1840px
+s5_w9 = text "Juno 1,200" 13 10 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=5400px y=1840px z=-0.038
+s5_p0 = dup s5_pill 13.02 x=7400px y=1840px
+s5_c0 = dup s5_coin 13.02 x=7400px y=1840px
+s5_w0 = text "Otto 2,750" 13 10 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=7400px y=1840px z=-0.038
+# The two earlier lines of the film are pills of the same wall. Teal, so that they do not melt into the closing sheet.
+s5_b1 = filter "studio.astracut.motif/card" 13 6.4 width=1880 height=460 radius=230 fill=[0.137,0.404,0.353,1]
+s5_b2 = text "Bill it" 13 6.4 font="Inter ExtraBold" size=330 letter_spacing=-0.6 color=#A9E5C8 x=-44px
+s5_b3 = filter "studio.astracut.motif/card" 13 6.4 width=74 height=74 radius=37 x=300 y=61 fill=[1,0.361,0.169,1] light=0.55
+s5_bill = group s5_b1 s5_b2 s5_b3 name="Pill · Bill it."
+s5_d1 = filter "studio.astracut.motif/card" 13 6.4 width=1880 height=460 radius=230 fill=[0.137,0.404,0.353,1]
+s5_d2 = text "Send it" 13 6.4 font="Inter ExtraBold" size=330 letter_spacing=-0.6 color=#A9E5C8 x=-44px
+s5_send = group s5_d1 s5_d2 name="Pill · Send it (its full stop is an actor of 06)"
+set s5_bill/s5_b1,s5_send/s5_d1 above=1
+set s5_bill x=2400px y=40px z=-0.04
+set s5_send x=2400px y=1240px z=-0.04
+# JOIN J, this half here because the clips are made here: Juno, then Otto come from the right out of the dark wall, one
+# after the other, and fly to their rows in the window (the rest is in 07). They step in front of the veil (z 0.02) and so
+# light up. The three parts of a pill always get the same line. Otto stands outside the picture all the time.
+anim s5_p9 18.92>19.0 z=-0.04>0.036
+anim s5_w9 18.92>19.0 z=-0.038>0.038
+anim s5_c9 18.92>19.0 z=-0.036>0.04
+anim s5_p9,s5_w9,s5_c9 18.95>19.55 x=5400px>4940px y=1840px>1400px scale=1>0.5
+anim s5_p0 19.0>19.1 z=-0.04>0.036
+anim s5_w0 19.0>19.1 z=-0.038>0.038
+anim s5_c0 19.0>19.1 z=-0.036>0.04
+anim s5_p0,s5_w0,s5_c0 19.15>19.8 x=7400px>4940px y=1840px>1650px scale=1>0.5
+# The camera steps back while the sheet closes (04), then drifts until the next scene.
+anim camera 13.25>14.5 x=3400px>3440px y=600px>640px z=0.04>-1.7 yaw=0>-14 pitch=0>8 rotation=0>-3
+anim camera 14.5>15.4 x=3440px>3520px yaw=-14>-10 ease=soft

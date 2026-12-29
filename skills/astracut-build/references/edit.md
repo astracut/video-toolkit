@@ -40,6 +40,7 @@ null ["이름"]           parent ID[,ID]|camera NULL|none
 set ID[,ID]|project|camera 필드=값        저장되는 모든 필드. 안쪽은 shape.stroke_width=3
 anim ID T0>T1[>T2] y=0.2>0 opacity=0>1 [ease=이름[>이름]]      ease는 비운다(§3.2)
 key ID 시각 필드=값 [ease=]       unkey ID [필드,…]
+w = split 글ID "S|end it"      한 줄을 보이는 모습 그대로 조각낸다. 조각의 이름은 w1 w2 …
 move ID[,ID] 시각|+초|-초        split ID 시각      dup ID [시작]      del ID[,ID] [ripple]
 mix [gaming|daily] [트랙=역할[:LUFS]] [only]
 ```

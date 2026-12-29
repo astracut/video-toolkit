@@ -1,8 +1,8 @@
 """studio.astracut.motif: parts that turn into each other (face, bar, card, key line) and the tools around them."""
 from PIL import Image, ImageDraw
 NAME = "Motif"
-VERSION = "1.2.0"
-DESCRIPTION = "Parts for films about an editor or an app: face, waveform, keyable card, slider, key line, ruler and grid, slice, camera blur and text selection. Every size, place and colour can be keyed."
+VERSION = "1.3.0"
+DESCRIPTION = "Parts for films about an editor or an app: face, waveform, keyable card, slider, mouse pointer, key line, ruler and grid, slice, camera blur and text selection. Every size, place and colour can be keyed."
 
 
 def icon():
@@ -117,6 +117,30 @@ FEATURES = [{'id': 'face',
              {'id': 'canvas', 'name': 'Design height', 'type': 'float', 'default': 1080.0, 'min': 16.0, 'max': 16384.0, 'unit': 'pixels', 'group': 'Setup'}],
   'render': {'passes': [{'id': 'main', 'type': 'shader', 'shader': 'slider.glsl', 'inputs': []}]},
   'description': 'A slider that draws itself; value and press can be keyed, so a pointer can pull it.'},
+ {'id': 'pointer',
+  'kind': 'generator',
+  'name': 'Mouse pointer',
+  'category': 'Motif',
+  'default_duration': 4.0,
+  'params': [{'id': 'cam_x', 'name': 'Camera X', 'type': 'float', 'default': 0.0, 'min': -20000.0, 'max': 20000.0, 'unit': 'pixels', 'group': 'Camera'},
+             {'id': 'cam_y', 'name': 'Camera Y', 'type': 'float', 'default': 0.0, 'min': -20000.0, 'max': 20000.0, 'unit': 'pixels', 'group': 'Camera'},
+             {'id': 'zoom', 'name': 'Zoom', 'type': 'float', 'default': 1.0, 'min': 0.01, 'max': 100.0, 'group': 'Camera'},
+             {'id': 'x', 'name': 'Tip X', 'type': 'float', 'default': 0.0, 'min': -20000.0, 'max': 20000.0, 'unit': 'pixels'},
+             {'id': 'y', 'name': 'Tip Y', 'type': 'float', 'default': 0.0, 'min': -20000.0, 'max': 20000.0, 'unit': 'pixels'},
+             {'id': 'size', 'name': 'Height', 'type': 'float', 'default': 110.0, 'min': 1.0, 'max': 4000.0, 'unit': 'pixels'},
+             {'id': 'angle', 'name': 'Turn', 'type': 'float', 'default': 0.0, 'min': -3600.0, 'max': 3600.0, 'unit': 'degrees'},
+             {'id': 'press', 'name': 'Pressed', 'type': 'float', 'default': 0.0, 'min': 0.0, 'max': 1.0},
+             {'id': 'ring', 'name': 'Click ring', 'type': 'float', 'default': 0.0, 'min': 0.0, 'max': 1.0, 'description': 'From 0 to 1 a ring goes out from the tip and is gone.'},
+             {'id': 'ring_size', 'name': 'Ring size', 'type': 'float', 'default': 0.9, 'min': 0.0, 'max': 20.0},
+             {'id': 'show', 'name': 'Opacity', 'type': 'float', 'default': 1.0, 'min': 0.0, 'max': 1.0},
+             {'id': 'line', 'name': 'Outline', 'type': 'float', 'default': 5.0, 'min': 0.0, 'max': 200.0, 'unit': 'pixels'},
+             {'id': 'shadow', 'name': 'Shadow', 'type': 'float', 'default': 0.3, 'min': 0.0, 'max': 1.0},
+             {'id': 'fill', 'name': 'Fill', 'type': 'color', 'default': [1.0, 1.0, 1.0, 1.0], 'alpha': True},
+             {'id': 'edge', 'name': 'Outline color', 'type': 'color', 'default': [0.06667, 0.06667, 0.06667, 1.0], 'alpha': True},
+             {'id': 'ring_ink', 'name': 'Ring color', 'type': 'color', 'default': [1.0, 1.0, 1.0, 1.0], 'alpha': True},
+             {'id': 'canvas', 'name': 'Design height', 'type': 'float', 'default': 1080.0, 'min': 16.0, 'max': 16384.0, 'unit': 'pixels', 'group': 'Setup'}],
+  'render': {'passes': [{'id': 'main', 'type': 'shader', 'shader': 'pointer.glsl', 'inputs': []}]},
+  'description': 'A mouse pointer whose tip stands exactly at X and Y. Press and the ring that goes out from a click can be keyed.'},
  {'id': 'stroke',
   'kind': 'generator',
   'name': 'Key line',

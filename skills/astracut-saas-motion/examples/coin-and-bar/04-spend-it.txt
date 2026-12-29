@@ -1,0 +1,42 @@
+# 4 · 10.9-13.25 s · "Send it." -> "Spend it." ONE LETTER IS THE WHOLE STORY, AND THE LETTER IS THE LOGO.
+# The full stop jumps into the word and is the bowl of a p; its bar slides out from behind it as in scene 1.
+# This sheet takes over from the envelope: same colour. It is a PILL from the start (radius = half the height), only so
+# large that its round ends lie outside the picture. So when it closes in 05, round ends come in, never a box.
+s4_p = filter "studio.astracut.motif/card" 10.9 8.5 width=1900 height=1080 radius=540 fill=[0.082,0.263,0.227,1]
+anim s4_p 13.25>14.15 width=1900>1333 height=1080>393 y=0>37
+s4_sheet = group s4_p name="Paper of the envelope, then the pill of Spend it."
+# Shown at 1.5, because a group ends at 1920x1080 and this has to cover more. The pill in the end: 1333 x 1.5 = 2000.
+set s4_sheet x=3400px y=600px z=-0.02 scale=1.5
+# The dark world. It waits behind the sheet and is seen only when the sheet closes.
+s4_night = shape rect 10.9 13.1 w=1920 h=1080 fill=#0B2B26 name="Ground · night"
+set s4_night scale=20 z=-3.4 x=3400px y=600px
+# The line in pieces, cut only where it will open (how to find the places: NOTES, "Cutting a line").
+s4_s = text "S" 10.9 8.5 font="Inter ExtraBold" size=450 letter_spacing=-0.6 color=#A9E5C8 x=2867px y=600px
+s4_end = text "end it" 10.9 8.5 font="Inter ExtraBold" size=450 letter_spacing=-0.6 color=#A9E5C8 x=3455px y=600px
+s4_c = filter "studio.astracut.motif/card" 10.9 8.5 width=1000 height=1000 radius=500 fill=[1,0.361,0.169,1] light=0.55
+s4_coin = group s4_c name="Coin · full stop, then the bowl of the p"
+set s4_coin z=0.01 motion_blur=0.05
+# THE JUMP, the one big jump of the film (the second and last is in 09). x and size are ONE leg, only the height has two:
+# out-quad up, in-quad down. With x in two legs the coin would stop dead in the air.
+anim s4_coin 11.35>12.2 x=4005px>3026px scale=0.101>0.214 ease=inout-sine
+anim s4_coin 11.35>11.77 y=684px>180px ease=out-quad
+anim s4_coin 11.77>12.2 y=180px>637px ease=in-quad
+anim s4_s 11.55>12.1 x=2867px>2709px
+anim s4_end 11.55>12.1 x=3455px>3617px
+# THE LANDING HAS WEIGHT: the coin is pressed flat on its foot (12 % lower, so 0.12 x 107 = 13 px down) and the letters
+# beside it sink and come back. Everything within 0.3 s. Without this answer the coin is a bullet.
+anim s4_coin 12.2>12.25>12.45 height=1>0.88>1 width=1>1.08>1 y=637px>650px>637px
+anim s4_s,s4_end 12.21>12.29>12.55 y=600px>613px>600px
+# The stem starts when the coin is round again, and moves out BEFORE it grows, or its ends look out behind the coin.
+s4_b = filter "studio.astracut.motif/card" 12.4 7 width=78 height=190 radius=39 fill=[0.663,0.898,0.784,1]
+anim s4_b 12.48>12.88 height=190>363 y=0>74.5
+s4_bar = group s4_b name="Bar · stem of the p"
+set s4_bar x=3026px y=637px
+anim s4_bar 12.42>12.8 x=3026px>2893px
+# The line needs a full stop again. The push of the landing rolls one out from behind the t.
+s4_c2 = filter "studio.astracut.motif/card" 12.4 7 width=1000 height=1000 radius=500 fill=[1,0.361,0.169,1] light=0.55
+s4_stop = group s4_c2 name="Coin · the new full stop"
+set s4_stop y=684px z=-0.001
+anim s4_stop 12.4>12.85 x=4035px>4167px scale=0.07>0.101
+# A slow step nearer while it is read.
+anim camera 11.0>13.2 z=0>0.04 ease=soft

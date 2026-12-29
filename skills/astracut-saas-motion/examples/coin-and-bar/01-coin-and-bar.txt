@@ -1,0 +1,22 @@
+# 1 · 0-2.1 s · THE MARK. A coin fills the picture and turns. Seen from the side it is a bar.
+# The bar stays, the coin turns out from behind it, and together they are a p.
+# WHY: the first frame is full, and the logo explains itself: one coin, seen twice.
+# The rim is the edge of the coin: as tall as the coin (330), thin, darker orange. It exists only from the moment the
+# coin is almost a line (yaw near 90). Then the rim thickens and the ink of the bar opens inside it.
+s1_rim = filter "studio.astracut.motif/card" 0.78 1.32 width=16 height=330 radius=60 fill=[0.8,0.27,0.11,1]
+s1_ink = filter "studio.astracut.motif/card" 0.86 1.24 width=1 height=330 radius=60 fill=[0.043,0.169,0.149,1]
+anim s1_rim 0.82>1.12 width=16>120
+anim s1_ink 0.86>1.12 width=1>120
+# height and y share one leg, so the top edge stands still and the foot grows down: 560-330 = 230, half of it is 115.
+anim s1_rim,s1_ink 0.9>1.5 height=330>560 y=0>115
+s1_bar = group s1_rim s1_ink name="Bar · of the mark"
+set s1_bar x=70px y=-115px
+anim s1_bar 0.85>1.5 x=70px>-135px
+# The coin is drawn 1000 px wide once and shown smaller: sharp from very near and from far.
+s1_c = filter "studio.astracut.motif/card" 0 2.1 width=1000 height=1000 radius=500 fill=[1,0.361,0.169,1] light=0.55
+s1_coin = group s1_c name="Coin · of the mark"
+set s1_coin scale=0.33 x=70px y=-115px
+# From 180 to 0, not from 0 to 180: at 180 the light on the coin is mirrored, and it must be right where the film goes on.
+anim s1_coin 0.2>0.85>1.5 yaw=180>90>0
+# The camera starts at the face of the coin and steps back to the whole mark.
+anim camera 0>1.5 x=70px>20px y=-115px>0 z=0.67>0.1 rotation=-8>0

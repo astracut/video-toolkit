@@ -1,0 +1,47 @@
+# 9 · 23.2-27.5 s · BACK TO THE LOGO. Nothing is brought in: the p of "Spend it." has been the logo all the time.
+# Its stem swells until it is the light world of scene 1. The letters have the same mint: they drown in it by themselves.
+# This group stands exactly on the picture of 08 and starts with the same things, so it may start before the camera rests.
+s9_g = filter "studio.astracut.motif/card" 23.2 1.2 width=1920 height=1080 radius=28 fill=[0.082,0.263,0.227,1]
+s9_s = text "S" 23.2 0.9 font="Inter ExtraBold" size=450 letter_spacing=-0.6 color=#A9E5C8 x=-691px
+s9_end = text "end it" 23.2 0.9 font="Inter ExtraBold" size=450 letter_spacing=-0.6 color=#A9E5C8 x=217px
+# radius is far more than half of the width: the card cuts it to a full round, so it is a pill all the way, never a box.
+s9_flood = filter "studio.astracut.motif/card" 23.2 4.3 width=78 height=363 radius=1750 x=-507 y=111.5 fill=[0.663,0.898,0.784,1]
+anim s9_flood 23.25>24.05 width=78>3500 height=363>3500
+# The new stem waits behind the coin and slides out while the light still spreads. The third time it is a signature.
+s9_stem = filter "studio.astracut.motif/card" 23.48 4.02 width=78 height=190 radius=39 x=-374 y=37 fill=[0.043,0.169,0.149,1]
+anim s9_stem 23.52>23.95 x=-374>-507
+anim s9_stem 23.6>24.03 height=190>363 y=37>111.5
+s9_bowl = filter "studio.astracut.motif/card" 23.2 4.3 width=214 height=214 radius=107 x=-374 y=37 fill=[1,0.361,0.169,1] light=0.55
+# The rest of the name, with an i that has no dot (ı): the full stop is still there and jumps onto it. The i gives way.
+s9_rest = text "ındle" 23.65 3.85 font="Inter ExtraBold" size=450 letter_spacing=-0.6 color=#0B2B26 x=171px in="Slide up:0.8"
+s9_dot = filter "studio.astracut.motif/card" 23.2 4.3 width=101 height=101 radius=51 x=767 y=84 fill=[1,0.361,0.169,1] light=0.55
+anim s9_dot 23.8>24.6 x=767>-203 width=101>78 height=101>78 ease=inout-sine
+anim s9_dot 23.8>24.2 y=84>-330 ease=out-quad
+anim s9_dot 24.2>24.6 y=-330>-130 ease=in-quad
+anim s9_dot 24.6>24.65>24.85 height=78>67>78 width=78>83>78 y=-130>-119>-130
+anim s9_rest 24.61>24.68>24.95 y=0>12px>0
+# THE WHOLE FILM IN ONE LINE. A small coin drops out of the big one and writes it as in scene 2: the line lies under a
+# cover in the colour of the ground; left edge of the cover = the coin (40-1320/2 = -620, 628-144/2 = 556).
+s9_l1 = text "Bill it" 25.0 2.5 font="Inter ExtraBold" size=120 letter_spacing=-0.6 color=#0B2B26 x=-467px y=415px
+s9_l2 = text "Send it" 25.0 2.5 font="Inter ExtraBold" size=120 letter_spacing=-0.6 color=#0B2B26 x=-113px y=415px
+s9_l3 = text "S" 25.0 2.5 font="Inter ExtraBold" size=120 letter_spacing=-0.6 color=#0B2B26 x=167px y=415px
+s9_l4 = text "end it" 25.0 2.5 font="Inter ExtraBold" size=120 letter_spacing=-0.6 color=#0B2B26 x=409px y=415px
+s9_e1 = filter "studio.astracut.motif/card" 25.0 2.5 width=27 height=27 radius=14 x=-342 y=437 fill=[1,0.361,0.169,1]
+s9_e2 = filter "studio.astracut.motif/card" 25.0 2.5 width=27 height=27 radius=14 x=63 y=437 fill=[1,0.361,0.169,1]
+s9_e3 = filter "studio.astracut.motif/card" 25.0 2.5 width=21 height=97 radius=10.5 x=216 y=445 fill=[0.043,0.169,0.149,1]
+s9_e4 = filter "studio.astracut.motif/card" 25.0 2.5 width=57 height=57 radius=28.5 x=251 y=425 fill=[1,0.361,0.169,1]
+s9_cover = filter "studio.astracut.motif/card" 25.0 1 width=1320 height=170 radius=0 x=40 y=430 fill=[0.663,0.898,0.784,1]
+anim s9_cover 25.02>25.95 width=1320>144 x=40>628 ease=inout-sine
+s9_pen = filter "studio.astracut.motif/card" 24.7 2.8 width=57 height=57 radius=28.5 x=-374 y=60 fill=[1,0.361,0.169,1]
+anim s9_pen 24.7>25.02 x=-374>-620 ease=inout-sine
+anim s9_pen 24.7>25.02 y=60>437 ease=in-quad
+anim s9_pen 25.02>25.95 x=-620>556 width=57>27 height=57>27 ease=inout-sine
+s9_logo = group s9_g s9_s s9_end s9_flood s9_stem s9_bowl s9_rest s9_dot s9_l1 s9_l2 s9_l3 s9_l4 s9_e1 s9_e2 s9_e3 s9_e4 s9_cover s9_pen name="Pindle · logo"
+set s9_logo/s9_g,s9_logo/s9_flood,s9_logo/s9_stem,s9_logo/s9_bowl,s9_logo/s9_dot above=1
+set s9_logo x=3840px y=1062px z=0.045 scale=0.5
+# The same mint far around the picture, so that the camera can step back once more and frame the name.
+s9_dawn = shape rect 24.1 3.4 w=1920 h=1080 fill=#A9E5C8 name="Ground · day again"
+set s9_dawn x=3840px y=1062px z=0.04 scale=3
+anim camera 24.2>25.4 z=0.505>0.45 x=3840px>3850px y=1062px>1107px
+# The end is still, but not dead: a last slow step nearer until the last frame.
+anim camera 25.4>27.5 z=0.45>0.475 ease=soft

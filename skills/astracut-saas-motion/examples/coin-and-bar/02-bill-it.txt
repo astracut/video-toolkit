@@ -1,0 +1,56 @@
+# 2 · 2.1-7.8 s · "Bill it." THE BAR BECOMES THE INVOICE, THE COIN WRITES THE LINE AND IS ITS FULL STOP.
+# New clips start here with exactly the size and place the old ones ended with. Both are at rest: nobody sees the change.
+s2_paper = filter "studio.astracut.motif/card" 2.1 5.15 width=120 height=560 radius=60 x=-135 fill=[0.043,0.169,0.149,1]
+s2_line = text "Bill it" 2.65 4.6 font="Inter ExtraBold" size=330 letter_spacing=-0.6 color=#A9E5C8 x=-44px
+# THE COIN WRITES: the finished line lies under a cover in the colour of the paper. The left edge of the cover is always
+# under the coin, so the coin leaves letters behind. Left edge = x - width/2: 100-500 = -400, 450-150 = 300.
+s2_cover = filter "studio.astracut.motif/card" 2.65 0.65 width=1000 height=400 radius=0 x=100 fill=[0.043,0.169,0.149,1]
+anim s2_cover 2.65>3.25 width=1000>300 x=100>450 ease=inout-sine
+anim s2_paper 2.1>2.85 width=120>1240 height=560>600 radius=60>0 x=-135>0
+# Animate first, group after. No motion_blur on this group: something INSIDE it changes its size.
+s2_top = group s2_paper s2_line s2_cover name="Invoice · top"
+# above=1 = directly above the LOWEST track of the group, so UNDER the text. The cover has none: it lies over the text.
+set s2_top/s2_paper above=1
+# Fold line 300 px under the middle; in a group the pivot is a share of the picture height: 300/1080 = 0.2778.
+set s2_top pivot_y=0.2778
+s2_c = filter "studio.astracut.motif/card" 2.1 5.7 width=1000 height=1000 radius=500 fill=[1,0.361,0.169,1] light=0.55
+s2_coin = group s2_c name="Coin · full stop, then currency, then seal"
+set s2_coin z=0.03 motion_blur=0.05
+anim s2_coin 2.15>2.65 x=70px>-400px y=-115px>61px scale=0.33>0.074
+anim s2_coin 2.65>3.25 x=-400px>300px ease=inout-sine
+# Down the column of amounts: each appears when the coin has just passed it. Then it lands as the currency sign.
+anim s2_coin 4.1>4.62>5.0>5.65 x=300px>480px>480px>-437px y=61px>420px>780px>1200px scale=0.074>0.11>0.11>0.2
+# The invoice folds open downwards. Pitch 180 is folded away behind, 0 is flat. Pivot = the part's upper edge (-300/1080).
+# Nearly the same z, or the sheets do not meet at the fold. One left edge (-536) and one right edge (536) for everything.
+s2_sheet = shape rect 4.0 3.0 w=1240 h=602 fill=#0B2B26 name="Paper"
+s2_n1 = text "Logo" 4.0 3.0 font="Inter ExtraBold" size=130 letter_spacing=-0.6 color=#A9E5C8 x=-416px y=-180px
+s2_n2 = text "Website" 4.0 3.0 font="Inter ExtraBold" size=130 letter_spacing=-0.6 color=#A9E5C8 x=-328px y=0
+s2_n3 = text "Photos" 4.0 3.0 font="Inter ExtraBold" size=130 letter_spacing=-0.6 color=#A9E5C8 x=-364px y=180px
+s2_a1 = text "900" 4.64 2.36 font="Inter ExtraBold" size=130 letter_spacing=-0.6 color=#FFF6E6 x=435px y=-180px
+s2_a2 = text "2,400" 4.83 2.17 font="Inter ExtraBold" size=130 letter_spacing=-0.6 color=#FFF6E6 x=385px y=0
+s2_a3 = text "650" 5.02 1.98 font="Inter ExtraBold" size=130 letter_spacing=-0.6 color=#FFF6E6 x=439px y=180px
+anim s2_a1 4.64>4.84 opacity=0>1
+anim s2_a2 4.83>5.03 opacity=0>1
+anim s2_a3 5.02>5.22 opacity=0>1
+s2_rows = group s2_sheet s2_n1 s2_n2 s2_n3 s2_a1 s2_a2 s2_a3 name="Invoice · rows"
+set s2_rows y=600px pivot_y=-0.2778 z=-0.001
+anim s2_rows 4.0>4.6 pitch=180>0
+s2_sheet2 = shape rect 4.6 1.9 w=1240 h=602 fill=#0B2B26 name="Paper"
+s2_sum = text "3,950" 5.4 1.1 font="Inter ExtraBold" size=360 letter_spacing=-0.6 color=#A9E5C8
+anim s2_sum 5.4>5.8 x=205px>125px opacity=0>1
+s2_total = group s2_sheet2 s2_sum name="Invoice · total"
+set s2_total y=1200px pivot_y=-0.2778 z=-0.002
+anim s2_total 4.6>5.15 pitch=180>0
+# The camera reads the line, then goes down with the paper, a little from the side so that the fold is seen.
+anim camera 2.05>3.1 x=20px>0 z=0.1>0.14 yaw=0>9 pitch=0>-5
+anim camera 3.1>3.95 yaw=9>5 pitch=-5>-3
+anim camera 3.95>4.6>5.6 y=0>680px>930px z=0.14>-0.05>-0.2 yaw=5>-14>-4 pitch=-3>8>2
+anim camera 5.6>6.0 z=-0.2>-0.19 yaw=-4>-2 ease=soft
+# JOIN C (the backs are in 03). A fold is two clips: the front turns to 90 degrees, and there, seen as a line, its back
+# takes over. in-sine here, out-sine there: one turn at one speed.
+anim s2_total 6.1>6.5 pitch=0>-90 ease=in-sine
+anim s2_top 6.95>7.25 pitch=0>90 ease=in-sine
+# The coin does nothing by itself: the rising edge of the paper carries it up, then the closing flap presses it down.
+anim s2_coin 6.38>7.0 x=-437px>0px y=1200px>312px scale=0.2>0.17 ease=out-quad
+anim s2_coin 7.25>7.6 y=312px>660px ease=out-sine
+anim s2_coin 7.52>7.6>7.78 height=1>0.9>1 width=1>1.06>1

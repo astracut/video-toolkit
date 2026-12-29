@@ -1,0 +1,21 @@
+# PINDLE, an invented invoicing app. Its logo is a p made of two shapes: one COIN and one BAR.
+# Those two shapes play every part of the film, so every scene is made of the scene before.
+# One world, one camera. Things stand in the world; only the camera and the actors move.
+#
+# MAP (px from the middle of the first picture; seconds)
+#   mark, invoice    x=0     y=0 to 1200   0-7.8      light world
+#   the week         x=0 to 3400  y=600    7.8-10.9   the envelope flies to the right
+#   Spend it.        x=3400  y=600         10.9-13.25 dark world from here
+#   the wall         round x=3400 y=640, one pill every 2000 px, rows 600 px apart   13.25-15.4
+#   prompt, window   x=4400  y=1240        15.4-22.5  (one pill of that wall)
+#   film picture     x=3840  y=1062        19.4-27.5  (left half of the window)
+# DEPTH (z, towards the eye is plus): grounds -3.5 and -3.4 · days -0.4 · wall -0.04 · lines 0 · veil 0.02 ·
+#   everything in front of the veil 0.03 to 0.05. Who is nearer hides the others.
+# NAMES: every name begins with its scene (s3_mon, s8_bar4) and is used once in the film.
+set project motion.layer_camera=true motion.rig.shutter=180
+# Colours as a text or shape takes them:   mint #A9E5C8  ink #0B2B26  pine #15433A  teal #23675A  coin #FF5C2B  cream #FFF6E6
+# The same for a mod (0 to 1, a list):     mint [0.663,0.898,0.784,1]  ink [0.043,0.169,0.149,1]  pine [0.082,0.263,0.227,1]
+#                    teal [0.137,0.404,0.353,1]  green [0.306,0.62,0.533,1]  coin [1,0.361,0.169,1]  cream [1,0.965,0.902,1]
+# The light world. Far behind everything and huge, so that the camera never finds its edge.
+s0_day = shape rect 0 11.2 w=1920 h=1080 fill=#A9E5C8 name="Ground · day"
+set s0_day scale=20 z=-3.5

@@ -27,7 +27,7 @@
 | 읽는 글자 위를 계속 흐르는 효과 | 만들지 않는다. 쉬는 동안 글자는 멀쩡해야 한다 |
 
 ## 2. 준비: 설치와 확인
-팩은 `assets/mods/studio.astracut.*.acmod`로 들어 있다(`material`과 `motif`는 1.2.0, 나머지는 1.0.0).
+팩은 `assets/mods/studio.astracut.*.acmod`로 들어 있다(`material`은 1.2.0, `motif`는 1.3.0, 나머지는 1.0.0).
 
 ```bash
 python -X utf8 scripts/plan.py mods --need PLAN.json          # 플랜이 쓰는 기능마다 ok / MISSING / TURNED OFF. 없으면 종료 코드 1
@@ -137,6 +137,7 @@ split을 쓰지 않아 레이어가 하나다. 자리는 텍스트 `anim`.
 | `wave` | generator | 소리 파형 막대 | `edge`(여기까지 나타남), `head`(재생 머리에서 튄다), `beat`, `grow`, `smear`(빠를 때 띠로 합침) |
 | `card` | generator | 둥근 상자, 원, 선 테두리. 빛, 두께, 그림자를 줄 수 있다 | `width` `height` `radius` `angle` `line`, `light` `depth` `shadow` `shadow_x/y`, `cam_x/y`, `zoom` |
 | `slider` | generator | 막대와 손잡이 | `value`, `press`, `show`, `cam_x/y`, `zoom` |
+| `pointer` | generator | 마우스 화살표. 끝이 정확히 `x`, `y`에 선다 | `x` `y` `size`, `press`(누를 때 0 → 1 → 0), `ring`(누른 자리에서 퍼지는 고리 0 → 1), `show`, `cam_x/y`, `zoom` |
 | `stroke` | generator | 양 끝에 머리가 있는 베지어 선. 재생 머리, 이징 곡선 | 점 4개 `ax…by`, `from` `upto`, `head_a/b`, `turn_a/b`, `width`, `cam_x/y`, `zoom` |
 | `rule` | generator | 눈금자, 격자 | `cam_x/y`, `zoom`, `show`, `level` |
 | `slice` | effect | 그림을 비스듬히 잘라 벌린다 | `gap`, `shift`, `spin`, `x`, `y` |

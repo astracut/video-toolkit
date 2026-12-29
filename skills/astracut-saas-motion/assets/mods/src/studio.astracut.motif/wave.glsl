@@ -28,7 +28,8 @@ float level(float i) {
 }
 vec4 effect(vec2 uv) {
     vec2 w = (uv - 0.5) * resolution / px / zoom + vec2(cam_x, cam_y);
-    float unit = 1.0 / zoom;
+    // One drawn pixel is the least an edge is soft: in a small preview thin edges would turn a dot into a square.
+    float unit = max(1.0, 1.0 / px) / zoom;
     float n = floor((w.x - x0) / pitch);
     float mid = x0 + (n + 0.5) * pitch;
     if (mid < x0 || mid > x1) { return vec4(color.rgb, 0.0); }

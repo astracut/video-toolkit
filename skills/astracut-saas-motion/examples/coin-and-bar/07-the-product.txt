@@ -1,0 +1,56 @@
+# 7 · 18.3-19.8 s · THE PROMPT OPENS AND IS THE PRODUCT. One thing after the other, each from where it was:
+#   18.35 the paper opens · 18.35 the button rolls left and is Mara's coin · 18.55 her line goes to its row ·
+#   18.75 the picture comes from the upper left (08) · 18.5 the caret falls down and is a bar of the chart (08) ·
+#   18.95 Juno, 19.15 Otto come from the right out of the wall (05) · 19.6 the total.
+# Window: middle x=4400px y=1240px, 2240 x 1260. Drawn at 1/1.25 and shown with scale=1.25: 1504 x 1.25 = 1880 = the prompt.
+s7_w = filter "studio.astracut.motif/card" 18.3 5.3 width=1504 height=368 radius=184 fill=[1,0.965,0.902,1]
+anim s7_w 18.35>19.0 width=1504>1792 height=368>1008 radius=184>52
+s7_win = group s7_w name="Window"
+set s7_win z=0.03 scale=1.25 x=4400px y=1240px
+# Mara's invoice begins as the prompt, part for part. The coin rolls back to the left: owed. It takes the light with it,
+# uncovers "owed", and at its end it lies on "Bill" and hides it. That order is done.
+s7_m1 = filter "studio.astracut.motif/card" 18.3 5.3 width=1880 height=460 radius=230 fill=[0.306,0.62,0.533,1]
+s7_m2 = filter "studio.astracut.motif/card" 18.3 0.65 width=1880 height=460 radius=230 fill=[1,0.965,0.902,1]
+s7_m3 = filter "studio.astracut.motif/card" 18.95 4.65 width=320 height=320 radius=160 x=-710 fill=[0.663,0.898,0.784,1]
+s7_m4 = text "Bill" 18.3 0.65 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=-677px
+s7_m5 = text "Mara 900" 18.3 5.3 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26
+s7_m6 = text "owed" 18.3 5.3 font="Inter ExtraBold" size=130 letter_spacing=-0.6 color=#0B2B26 x=710px
+s7_m7 = text "paid" 18.95 4.65 font="Inter ExtraBold" size=130 letter_spacing=-0.6 color=#0B2B26 x=-710px
+s7_m8 = filter "studio.astracut.motif/card" 18.3 5.3 width=320 height=320 radius=160 x=710 fill=[1,0.361,0.169,1] light=0.55
+anim s7_m8 18.35>18.95 x=710>-710
+anim s7_m2 18.35>18.95 width=1880>320 height=460>320 radius=230>160 x=0>-710
+anim s7_m5 18.5>19.05 x=-135px>0
+# 21.3: paid (the cause is in 08). The same roll as in the wall.
+anim s7_m8 21.3>21.75 x=-710>710
+anim s7_m3 21.3>21.75 width=320>1880 height=320>460 radius=160>230 x=-710>0
+s7_mara = group s7_m1 s7_m2 s7_m3 s7_m4 s7_m5 s7_m6 s7_m7 s7_m8 name="Invoice · Mara"
+set s7_mara/s7_m1,s7_mara/s7_m2,s7_mara/s7_m3 above=1
+set s7_mara z=0.044
+anim s7_mara 18.55>19.15 x=4400px>4940px y=1240px>1150px scale=1>0.5
+# The head of the window: the logo as the app's sign, and where we are.
+s7_i1 = filter "studio.astracut.motif/card" 19.2 4.4 width=20 height=90 radius=10 x=-33 y=18 fill=[0.043,0.169,0.149,1]
+s7_i2 = filter "studio.astracut.motif/card" 19.2 4.4 width=53 height=53 radius=27 fill=[1,0.361,0.169,1] light=0.55
+s7_icon = group s7_i1 s7_i2 name="Logo in the window"
+set s7_icon x=3403px y=694px z=0.04
+s7_head = text "Invoices" 19.2 4.4 font="Inter ExtraBold" size=90 letter_spacing=-0.6 color=#0B2B26 x=3606px y=702px z=0.04
+s7_label = text "Paid" 19.45 4.15 font="Inter ExtraBold" size=90 letter_spacing=-0.6 color=#0B2B26 x=4553px y=702px z=0.04
+anim s7_icon,s7_head 19.2>19.5 opacity=0>1
+anim s7_label 19.45>19.75 opacity=0>1
+# The total comes when Juno and Otto have arrived. Its figures fold up like paper; later only the two that change turn over.
+s7_t1 = text "3" 19.6 2.3 font="Inter ExtraBold" size=300 letter_spacing=-0.6 color=#0B2B26 x=4551px
+s7_t2 = text "," 19.66 3.94 font="Inter ExtraBold" size=300 letter_spacing=-0.6 color=#0B2B26 x=4669px
+s7_t3 = text "9" 19.72 2.28 font="Inter ExtraBold" size=300 letter_spacing=-0.6 color=#0B2B26 x=4785px
+s7_t4 = text "50" 19.78 3.82 font="Inter ExtraBold" size=300 letter_spacing=-0.6 color=#0B2B26 x=5019px
+s7_n1 = text "4" 21.9 1.7 font="Inter ExtraBold" size=300 letter_spacing=-0.6 color=#0B2B26 x=4551px
+s7_n3 = text "8" 22.0 1.6 font="Inter ExtraBold" size=300 letter_spacing=-0.6 color=#0B2B26 x=4785px
+set s7_t1,s7_t2,s7_t3,s7_t4,s7_n1,s7_n3 y=852px z=0.04
+anim s7_t1 19.6>19.88 pitch=90>0
+anim s7_t2 19.66>19.94 pitch=90>0
+anim s7_t3 19.72>20.0 pitch=90>0
+anim s7_t4 19.78>20.06 pitch=90>0
+anim s7_t1 21.76>21.9 pitch=0>-90 ease=in-sine
+anim s7_n1 21.9>22.1 pitch=90>0 ease=out-sine
+anim s7_t3 21.86>22.0 pitch=0>-90 ease=in-sine
+anim s7_n3 22.0>22.2 pitch=90>0 ease=out-sine
+anim camera 18.2>19.2 z=-0.16>-0.27 yaw=-3>5 pitch=0>-5
+anim camera 19.2>22.5 yaw=5>-5 pitch=-5>3 ease=soft

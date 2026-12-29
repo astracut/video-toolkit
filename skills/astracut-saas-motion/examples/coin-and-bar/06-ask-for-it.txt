@@ -1,0 +1,41 @@
+# 6 · 15.4-18.3 s · ONE OF THE MANY BECOMES THE PROMPT. The wall goes dark; one blank pill with a caret stays and comes
+# nearer. The full stop of "Send it." rolls over into it and is its send button.
+s6_veil = shape rect 15.35 8.2 w=1920 h=1080 fill=#0B2B26 name="Night over the wall"
+set s6_veil x=3400px y=600px scale=6 z=0.02
+anim s6_veil 15.35>15.85 opacity=0>0.88
+anim s6_veil 18.6>19.1 opacity=0.88>1
+s6_h = filter "studio.astracut.motif/card" 13 5.35 width=1880 height=460 radius=230 fill=[1,0.965,0.902,1]
+s6_hero = group s6_h name="Pill · the prompt"
+set s6_hero x=4400px y=1240px
+# The caret is the bar again. It blinks in the wall already: that is what makes this pill different.
+s6_caret = shape rect 13 5.35 w=24 h=250 radius=12 fill=#0B2B26 name="Caret"
+set s6_caret x=3600px y=1240px
+# They step out of the wall, in front of the veil, just before the veil comes.
+anim s6_hero 15.0>15.35 z=-0.04>0.03
+anim s6_caret 15.0>15.35 z=-0.038>0.032
+# JOIN I: "Send it" stands at x 2400 with its full stop at 2400+439, 1240+61, 74 wide. From there it rolls into the prompt.
+s6_c = filter "studio.astracut.motif/card" 13 5.3 width=1000 height=1000 radius=500 fill=[1,0.361,0.169,1] light=0.55
+s6_up = text "↑" 16.3 2 font="Inter ExtraBold" size=719 color=#FFF6E6
+anim s6_up 16.3>16.55 opacity=0>1 y=190px>0
+anim s6_up 18.12>18.3 opacity=1>0 y=0>-420px
+s6_send = group s6_c s6_up name="Coin · full stop of Send it, then send button"
+set s6_send/s6_c above=1
+set s6_send motion_blur=0.05
+anim s6_send 15.45>16.4 x=2839px>5110px y=1301px>1240px scale=0.074>0.32
+anim s6_send 15.35>15.5 z=-0.036>0.045
+anim camera 15.4>16.5 x=3520px>4400px y=640px>1240px z=-1.7>-0.2 yaw=-10>0 pitch=8>0 rotation=-3>0
+anim camera 16.5>18.2 z=-0.2>-0.16 yaw=0>-3 ease=soft
+# TYPING. 13 letters in 0.866 s = one letter every 4 frames. The caret JUMPS with each letter: ease=[1,0,1,0] holds a value
+# until the next key. Places: right edge of "B", "Bi", "Bil" ... + 28 px (measured as in NOTES, "Cutting a line").
+# The text lives 1.75 s, because in= is cut to HALF the life of its clip: in 1.6 s the letters would run ahead of the caret.
+s6_line = text "Bill Mara 900" 16.55 1.75 font="Inter ExtraBold" size=210 letter_spacing=-0.6 color=#0B2B26 x=4130px y=1240px z=0.032 in=Typewriter:0.866
+anim s6_caret 16.55>16.617>16.683>16.750>16.817>16.883 x=3600px>3738px>3777px>3819px>3862px>3918px ease=[1,0,1,0]
+anim s6_caret 16.883>16.950>17.017>17.083>17.150>17.217 x=3918px>4051px>4147px>4221px>4309px>4363px ease=[1,0,1,0]
+anim s6_caret 17.217>17.283>17.350>17.417 x=4363px>4452px>4566px>4680px ease=[1,0,1,0]
+# The pointer comes when the line can be read, rests, and presses.
+s6_hand = shape rect 17.5 1.5 w=110 h=160 fill=#0B2B26 stroke=#FFF6E6 stroke_width=10 name="Pointer"
+set s6_hand shape.path=[{"at":[0.06,0.04]},{"at":[0.94,0.62]},{"at":[0.56,0.66]},{"at":[0.76,0.94]},{"at":[0.56,0.97]},{"at":[0.38,0.71]},{"at":[0.08,0.9]}]
+set s6_hand motion_blur=0.05 z=0.07
+anim s6_hand 17.5>18.0 x=5650px>5165px y=1900px>1315px
+anim s6_hand 18.4>18.9 x=5165px>5900px y=1315px>2300px
+anim s6_send 18.08>18.15>18.3 scale=0.32>0.275>0.32

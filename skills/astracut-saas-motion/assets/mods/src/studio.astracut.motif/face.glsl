@@ -37,7 +37,8 @@ vec2 cubic(vec2 a, vec2 b, vec2 c, vec2 d, float t) { float m = 1.0 - t; return 
 float seg(vec2 p, vec2 a, vec2 b) { vec2 e = b - a; float l = dot(e, e); float h = l > 0.0 ? clamp(dot(p - a, e) / l, 0.0, 1.0) : 0.0; return length(p - a - e * h); }
 vec4 effect(vec2 uv) {
     vec2 w = (uv - 0.5) * resolution / px / zoom + vec2(cam_x, cam_y);
-    float unit = 1.0 / zoom;
+    // One drawn pixel is the least an edge is soft: in a small preview thin edges would turn a dot into a square.
+    float unit = max(1.0, 1.0 / px) / zoom;
     vec2 f = (w - vec2(x, y)) / size + 80.0;           // logo units, 160 to a side
     float fu = unit / size;
     vec4 col = vec4(ink.rgb, 0.0);

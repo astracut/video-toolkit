@@ -1,0 +1,57 @@
+# 8 · 18.5-23.5 s · THE WINDOW PLAYS THE FILM BACK: "Bill it." "Send it." "Spend it." in one picture. Only the verb is
+# swapped; "it." stays and just makes room. And what happens in the picture happens in the product beside it.
+# The pill "Bill it." of the wall comes back from the upper left (it stood there, outside the frame) and opens to 16:9.
+s8_g = filter "studio.astracut.motif/card" 18.7 4.9 width=1880 height=460 radius=230 fill=[0.082,0.263,0.227,1]
+anim s8_g 18.95>19.5 width=1880>1920 height=460>1080 radius=230>28
+# Places: "Bill it." stands in the middle; "Send it." has the places of 04, counted from the middle of the group (x-3400, y-600).
+s8_bill = text "Bill" 18.7 1.45 font="Inter ExtraBold" size=450 letter_spacing=-0.6 color=#A9E5C8 x=-206px
+s8_it = text "it" 18.7 4.9 font="Inter ExtraBold" size=450 letter_spacing=-0.6 color=#A9E5C8 x=227px
+s8_s = text "S" 20.12 3.48 font="Inter ExtraBold" size=450 letter_spacing=-0.6 color=#A9E5C8 x=-533px
+s8_end = text "end" 20.17 3.43 font="Inter ExtraBold" size=450 letter_spacing=-0.6 color=#A9E5C8 x=-89px
+s8_bowl = filter "studio.astracut.motif/card" 18.7 4.9 width=101 height=101 radius=107 x=415 y=84 fill=[1,0.361,0.169,1] light=0.55
+# 20.0 Bill -> Send: the verb turns over like a figure on a board.
+anim s8_bill 20.0>20.15 pitch=0>-90 ease=in-sine
+anim s8_it 20.0>20.3 x=227px>417px
+anim s8_bowl 20.0>20.3 x=415>605
+anim s8_s 20.12>20.35 pitch=90>0 ease=out-sine
+anim s8_end 20.17>20.4 pitch=90>0 ease=out-sine
+# 20.75 Send -> Spend: no jump this time. The full stop rolls back BEHIND the letters, and they open where it comes out.
+s8_stem = filter "studio.astracut.motif/card" 21.25 2.35 width=78 height=205 radius=39 x=-374 y=37 fill=[0.663,0.898,0.784,1]
+s8_stop = filter "studio.astracut.motif/card" 21.35 2.25 width=60 height=60 radius=51 x=650 y=84 fill=[1,0.361,0.169,1] light=0.55
+anim s8_bowl 20.75>21.27 x=605>-374 y=84>37 width=101>214 height=101>214
+anim s8_s 20.9>21.27 x=-533px>-691px
+anim s8_end 20.9>21.27 x=-89px>73px
+anim s8_it 20.9>21.27 x=417px>579px
+anim s8_stem 21.27>21.6 height=205>363 y=37>111.5 x=-374>-507
+anim s8_stop 21.35>21.7 x=650>767 width=60>101 height=60>101
+s8_film = group s8_g s8_bill s8_it s8_s s8_end s8_stem s8_bowl s8_stop name="Picture · the film again"
+set s8_film/s8_g,s8_film/s8_stem,s8_film/s8_bowl,s8_film/s8_stop above=1
+set s8_film z=0.045
+anim s8_film 18.75>19.45 x=2500px>3840px y=180px>1062px scale=0.8>0.5
+# THE CHAIN, one thing at a time: picture 21.27 > Mara's coin 21.3-21.75 > total 21.76-22.2 > bar of today 22.15-22.5.
+# THE CHART. The caret is a bar, so it falls down and is a bar of the chart. It starts with the caret's size and place
+# (4680-3840 = 840, 1240-1570 = -330), behind Mara's pill. The other days slide out from behind it.
+s8_bar1 = filter "studio.astracut.motif/card" 19.1 4.5 width=110 height=300 radius=55 x=195 y=35 fill=[0.043,0.169,0.149,1]
+s8_bar2 = filter "studio.astracut.motif/card" 19.1 4.5 width=110 height=300 radius=55 x=195 y=35 fill=[0.043,0.169,0.149,1]
+s8_bar3 = filter "studio.astracut.motif/card" 19.1 4.5 width=110 height=300 radius=55 x=195 y=35 fill=[0.043,0.169,0.149,1]
+s8_bar5 = filter "studio.astracut.motif/card" 19.1 4.5 width=110 height=110 radius=55 x=195 y=130 fill=[1,0.361,0.169,1] light=0.3
+s8_bar4 = filter "studio.astracut.motif/card" 18.3 5.3 width=24 height=250 radius=55 x=840 y=-330 fill=[0.043,0.169,0.149,1]
+anim s8_bar4 18.5>19.1 x=840>195 y=-330>35 width=24>110 height=250>300
+# The foot stays at y=185: y = 185 - height/2.
+anim s8_bar3 19.1>19.45 x=195>0 height=300>200 y=35>85
+anim s8_bar5 19.1>19.45 x=195>390
+anim s8_bar2 19.16>19.6 x=195>-195 height=300>330 y=35>20
+anim s8_bar1 19.22>19.75 x=195>-390 height=300>220 y=35>75
+anim s8_bar5 22.15>22.5 height=110>380 y=130>-5
+s8_d1 = text "M" 19.6 4 font="Inter ExtraBold" size=64 color=#0B2B26 x=-390px
+s8_d2 = text "T" 19.6 4 font="Inter ExtraBold" size=64 color=#0B2B26 x=-195px
+s8_d3 = text "W" 19.6 4 font="Inter ExtraBold" size=64 color=#0B2B26 x=0
+s8_d4 = text "T" 19.6 4 font="Inter ExtraBold" size=64 color=#0B2B26 x=195px
+s8_d5 = text "F" 19.6 4 font="Inter ExtraBold" size=64 color=#0B2B26 x=390px
+anim s8_d1,s8_d2,s8_d3,s8_d4,s8_d5 19.6>19.85 opacity=0>1
+set s8_d1,s8_d2,s8_d3,s8_d4,s8_d5 y=240px
+s8_days = group s8_bar1 s8_bar2 s8_bar3 s8_bar5 s8_bar4 s8_d1 s8_d2 s8_d3 s8_d4 s8_d5 name="Payments by day"
+set s8_days x=3840px y=1570px z=0.033
+# Into the picture until nothing else is left. It arrives a little turned and comes to rest while the ground changes (09).
+anim camera 22.55>23.4 x=4400px>3840px y=1240px>1062px z=-0.27>0.505 yaw=-5>0 pitch=3>0
+anim camera 22.55>23.1>23.9 rotation=0>-4>0
